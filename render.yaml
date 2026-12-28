@@ -1,16 +1,20 @@
 # yaml-language-server: $schema=https://render.com/schema/render.yaml.json
-services:
-  - type: web
-    name: skypatra-ai-metadata
-    runtime: python
-    plan: free
-    rootDir: backend
-    buildCommand: python -m pip install -r requirements.txt && python -m pip check
-    startCommand: python -m uvicorn main:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-proxy-headers --no-access-log --limit-concurrency 64 --timeout-keep-alive 5 --timeout-graceful-shutdown 10
-    healthCheckPath: /health
-    autoDeployTrigger: "off"
-    envVars:
-      - key: PYTHON_VERSION
-        value: 3.14.11
-      - key: SKYPATRA_ENV
-        value: production
+projects:
+  - name: Skypatra
+    environments:
+      - name: Production
+        services:
+          - type: web
+            name: skypatra-ai-metadata
+            runtime: python
+            plan: free
+            rootDir: backend
+            buildCommand: python -m pip install -r requirements.txt && python -m pip check
+            startCommand: python -m uvicorn main:app --host 0.0.0.0 --port "$PORT" --workers 1 --no-proxy-headers --no-access-log --limit-concurrency 64 --timeout-keep-alive 5 --timeout-graceful-shutdown 10
+            healthCheckPath: /health
+            autoDeployTrigger: "off"
+            envVars:
+              - key: PYTHON_VERSION
+                value: 3.14.11
+              - key: SKYPATRA_ENV
+                value: production
