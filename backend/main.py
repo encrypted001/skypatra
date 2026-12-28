@@ -162,10 +162,16 @@ def signed_artifact(filename: str, unavailable: str) -> Response:
     # Optional public artifact. Signing keys stay outside this service.
     try:
         path = Path(__file__).with_name(filename)
-        stat = path.stat()
-        if stat.st_size > 65536:
-            raise ValueError
-        raw, window = read_artifact(path, stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
+        try:
+            stat = path.stat()
+        except FileNotFoundError:
+            if filename != "threats.signed.json":
+                raise
+            raw, window = configured_reputation(os.environ.get("SKYPATRA_REPUTATION_ENVELOPE", ""))
+        else:
+            if stat.st_size > 65536:
+                raise ValueError
+            raw, window = read_artifact(path, stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
         if window is not None and not window[0] <= time.time() * 1000 < window[1]:
             raise ValueError
         return Response(raw, media_type="application/json")
@@ -180,6 +186,18 @@ def read_artifact(path: Path, inode: int, modified: int, changed: int, size: int
         raw = source.read(65537)
     if len(raw) != size or len(raw) > 65536:
         raise ValueError
+    return validate_envelope(raw, path.name == "threats.signed.json")
+
+
+@lru_cache(maxsize=1)
+def configured_reputation(value: str) -> tuple[bytes, tuple[int, int] | None]:
+    raw = value.encode()
+    if not raw or len(raw) > 65536:
+        raise ValueError
+    return validate_envelope(raw, True)
+
+
+def validate_envelope(raw: bytes, reputation: bool) -> tuple[bytes, tuple[int, int] | None]:
     pack = json.loads(raw.decode("utf-8"))
     if not isinstance(pack, dict) or set(pack) != {"data", "digest", "signature"}:
         raise ValueError
@@ -190,7 +208,7 @@ def read_artifact(path: Path, inode: int, modified: int, changed: int, size: int
         raise ValueError
     if not re.fullmatch(r"[0-9a-f]{128}", pack["signature"]):
         raise ValueError
-    if path.name != "threats.signed.json":
+    if not reputation:
         return raw, None
     document = json.loads(data)
     if (

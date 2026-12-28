@@ -1,4 +1,6 @@
 import json
+from datetime import datetime, timezone
+from email.utils import formatdate
 
 import httpx
 import pytest
@@ -33,7 +35,6 @@ def test_feed_deadline_never_installs_partial_cache(monkeypatch, tmp_path):
 @pytest.mark.parametrize(("source", "body", "category"), [
     ("urlhaus", URLHAUS, "malware"),
     ("phishtank", PHISHTANK, "phishing"),
-    ("cert-pl", b"fixture.example\nother.example\n", "phishing"),
 ])
 def test_reviewed_only(source, body, category):
     assert select(source, body, HOSTS) == [{"host": "fixture.example", "category": category}]
@@ -109,14 +110,71 @@ def test_expired_credentials_back_off_without_logging_keys(tmp_path, monkeypatch
 
 
 def test_cert_freshness_and_stale_cache(tmp_path):
-    from email.utils import formatdate
-    headers = {"Last-Modified": formatdate(900, usegmt=True), "ETag": '"fixture"'}
+    headers = {"Last-Modified": formatdate(1100, usegmt=True), "ETag": '"fixture"',
+               "Content-Type": "application/json"}
+    count = 0
+
     def fetch(req):
+        nonlocal count
+        count += 1
         if "if-none-match" in req.headers:
-            return httpx.Response(304, headers=headers)
-        return httpx.Response(200, content=b"fixture.example\n", headers=headers)
+            return httpx.Response(304, headers={"Last-Modified": formatdate(1400, usegmt=True)})
+        return httpx.Response(200, json=[cert_row(1, "fixture.example", "1970-01-01T00:00:01Z")], headers=headers)
+
+    with httpx.Client(transport=httpx.MockTransport(fetch)) as client:
+        first = prepare("cert-pl", HOSTS, tmp_path, client, 1080)
+        assert first["expires"] == 1400000
+        with pytest.raises(ValueError):
+            prepare("cert-pl", HOSTS, tmp_path, client, 1380)
+        assert count == 2
+
+
+def cert_row(register, host, inserted, deleted=None):
+    return {"RegisterPositionId": register, "DomainAddress": host,
+            "InsertDate": inserted, "DeleteDate": deleted}
+
+
+def test_cert_json_selection_removal_relisting_and_calendar_expiry():
+    now = datetime(2026, 7, 31, tzinfo=timezone.utc).timestamp()
+    records = [
+        cert_row(9, "withdrawn.example", "2026-07-22T10:00:00Z", "2026-07-30T02:00:00Z"),
+        cert_row(6, "withdrawn.example", "2026-07-19T10:00:00Z"),
+        cert_row(1, "old.example", "2026-01-30T01:00:00Z"),
+        cert_row(7, "restored.example", "2026-07-22T10:00:00Z", "2026-07-25T02:00:00Z"),
+        cert_row(8, "restored.example", "2026-07-25T10:00:00Z"),
+        cert_row(2, "expiring.example", "2026-01-31T00:00:01Z"),
+        cert_row(10, "unreviewed.example", "2026-07-25T10:00:00Z"),
+    ]
+    reviewed = {"withdrawn.example", "old.example", "restored.example", "expiring.example"}
+    body = json.dumps(records).encode()
+    result = prepare_threat_feed.cert_matches(body, reviewed, now)
+    assert set(result) == {"restored.example", "expiring.example"}
+    assert result["expiring.example"] == now + 1
+    assert "expiring.example" not in prepare_threat_feed.cert_matches(body, reviewed, now + 1)
+
+
+def test_cert_conditional_reuses_original_window_and_withdraws_removed_hosts(tmp_path):
+    responses = iter((
+        httpx.Response(200, json=[cert_row(1, "fixture.example", "1970-01-01T00:00:01Z")],
+                       headers={"Last-Modified": formatdate(1010, usegmt=True), "ETag": '"v1"'}),
+        httpx.Response(304),
+        httpx.Response(200, json=[cert_row(1, "fixture.example", "1970-01-01T00:00:01Z",
+                                         "1970-01-01T00:24:00Z")],
+                       headers={"Last-Modified": formatdate(1600, usegmt=True), "ETag": '"v2"'}),
+    ))
+    requests = []
+
+    def fetch(request):
+        requests.append(request)
+        return next(responses)
+
     with httpx.Client(transport=httpx.MockTransport(fetch)) as client:
         first = prepare("cert-pl", HOSTS, tmp_path, client, 1000)
-        assert first["expires"] == 1200000
-        with pytest.raises(ValueError):
-            prepare("cert-pl", HOSTS, tmp_path, client, 1300)
+        cached = prepare("cert-pl", HOSTS, tmp_path, client, 1300)
+        assert cached["entries"] == first["entries"]
+        assert cached["expires"] == first["expires"] == 1310000
+        assert requests[1].headers["If-None-Match"] == '"v1"'
+        withdrawn = prepare("cert-pl", HOSTS, tmp_path, client, 1600)
+        assert withdrawn["entries"] == []
+        assert withdrawn["expires"] == 1900000
+        assert json.loads((tmp_path / "cert-pl.json").read_text())["cert_matches"] == {}

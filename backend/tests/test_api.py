@@ -156,3 +156,18 @@ def test_optional_signed_rules_only_serve_bounded_envelopes(monkeypatch, tmp_pat
     data = json.dumps({**envelope, "script": "ignored"}).encode()
     artifact.write_bytes(data)
     assert asyncio.run(request("GET", endpoint)).status_code == 404
+
+def test_optional_reputation_environment_withdrawal(monkeypatch, tmp_path):
+    import json
+    import backend.main as service
+    monkeypatch.setattr(service, "__file__", str(tmp_path / "main.py"))
+    now = int(time.time() * 1000)
+    monkeypatch.setattr(service.time, "time", lambda: now / 1000)
+    data = json.dumps({"version": 1, "updated": now - 10, "expires": now + 1000, "entries": []})
+    envelope = {"data": data, "digest": sha256(data.encode()).hexdigest(), "signature": "0" * 128}
+    monkeypatch.setenv("SKYPATRA_REPUTATION_ENVELOPE", json.dumps(envelope))
+    for route in ("/api/v1/reputation", "/api/v1/threats"):
+        assert asyncio.run(request("GET", route)).json() == envelope
+    assert asyncio.run(request("GET", "/api/v1/rules/signed")).status_code == 404
+    monkeypatch.setattr(service.time, "time", lambda: (now + 1000) / 1000)
+    assert asyncio.run(request("GET", "/api/v1/reputation")).status_code == 404
