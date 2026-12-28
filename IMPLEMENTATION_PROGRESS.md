@@ -1,5 +1,12 @@
 # SkyPatra AI implementation progress
 
+## HTTPS detection and feed follow-up · 28 December 2026
+
+- Fixed missing corroboration for HTTPS lookalikes and verified before/after policy results on both frozen corpora.
+- Evaluated a separate domain-disjoint lexical model. Its held-out recall improved and remained below the beta gate.
+- Aligned operator and browser hostname normalization, bounded feed download time, and added digest and expiry validation for signed reputation.
+- Verified the required GitHub status check, branch restrictions and Dependabot controls. The existing Free Render service is healthy. [Integration evidence](INTEGRATION_TEST_RESULTS.md)
+
 ## GitHub and Render re-audit · 28 December 2026
 
 - Verified the public `encrypted001/skypatra` repository and its `main` remote. Secret scanning and push protection are enabled. No branch protection, active ruleset, or release tag was found.

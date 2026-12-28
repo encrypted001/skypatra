@@ -1,5 +1,20 @@
 # SkyPatra AI integration queue
 
+## HTTPS detection and feed follow-up · 28 December 2026
+
+**84.09% → 86.36% (37 → 38 of 44 checks). Private beta remains NO-GO.** GitHub branch protection closed the additional check.
+
+| Workstream | Before | After | Evidence and open checks |
+| --- | ---: | ---: | --- |
+| GitHub | 75% | 100% | Protected `main` requires the GitHub Actions `verify` job. Secret scanning, push protection and Dependabot controls are enabled. |
+| Security engine | 75% | 75% | HTTPS warning hits improved from 1 to 3 and from 0 to 36. Independent recall remains below the acceptance gate. |
+| ML | 75% | 75% | Offline holdout recall improved to 10.85% and 11.21%. The proposed 80% gate remains open. |
+| Threat intelligence | 50% | 50% | Read-only CERT Polska response and local signed delivery verified. Source authorization, reviewed hosts and hosted signed delivery remain open. |
+| Browser | 75% | 75% | Controlled Playwright cases passed. Signed-in provider checks and native prompt acceptance remain open. |
+| Render | 75% | 75% | Existing Free endpoint served metadata after wake-up. Signed routes returned 404 without an approved envelope. |
+
+Database, FastAPI, Actions, Playwright and packaging retain their 100% checkpoint scores. Release package evidence refers to the previously verified 0.14.0 candidate. [Test evidence and metrics](INTEGRATION_TEST_RESULTS.md) · [Remaining checklist](MANUAL_ACTIONS_REQUIRED.md)
+
 ## GitHub and Render re-audit · 28 December 2026
 
 **75% → 84.09% (33 → 37 of 44 checks).** Each workstream has four checks.
