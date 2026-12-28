@@ -95,7 +95,9 @@ function addressText(value: string) {
   return value
     .toLowerCase()
     .replace(/%([a-f0-9]{2})/gu, (encoded, hex: string) => {
-      const decoded = String.fromCharCode(Number.parseInt(hex, 16));
+      const decoded = String.fromCharCode(
+        Number.parseInt(hex, 16),
+      ).toLowerCase();
       return /[a-z0-9._-]/u.test(decoded) ? decoded : encoded;
     });
 }

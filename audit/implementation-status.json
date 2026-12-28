@@ -1969,5 +1969,244 @@
       "secretScanning": true,
       "pushProtection": true
     }
+  },
+  "httpsDetectionFollowUp": {
+    "version": "0.14.0",
+    "previousChecksPassed": 37,
+    "checksPassed": 38,
+    "totalChecks": 44,
+    "completionPercentage": 86.36,
+    "privateBeta": "NO-GO",
+    "additionalInfrastructureCostINR": 0,
+    "warningHttps": {
+      "PhishDataset": {
+        "before": {
+          "tp": 1,
+          "fn": 5704,
+          "fp": 0,
+          "tn": 9689,
+          "precision": 1,
+          "recall": 0.00017528483786152498,
+          "f1": 0.0003505082369435682,
+          "falsePositiveRate": 0,
+          "falseNegativeRate": 0.9998247151621384
+        },
+        "after": {
+          "tp": 3,
+          "fn": 5702,
+          "fp": 0,
+          "tn": 9689,
+          "precision": 1,
+          "recall": 0.0005258545135845749,
+          "f1": 0.001051156271899089,
+          "falsePositiveRate": 0,
+          "falseNegativeRate": 0.9994741454864154
+        }
+      },
+      "PhiUSIIL": {
+        "before": {
+          "tp": 0,
+          "fn": 49196,
+          "fp": 0,
+          "tn": 134850,
+          "precision": null,
+          "recall": 0,
+          "f1": 0,
+          "falsePositiveRate": 0,
+          "falseNegativeRate": 1
+        },
+        "after": {
+          "tp": 36,
+          "fn": 49160,
+          "fp": 0,
+          "tn": 134850,
+          "precision": 1,
+          "recall": 0.0007317668103097813,
+          "f1": 0.0014624634384140397,
+          "falsePositiveRate": 0,
+          "falseNegativeRate": 0.9992682331896903
+        }
+      }
+    },
+    "baselineHttpsPhishingDiagnostics": {
+      "PhishDataset": {
+        "noSignals": 5535,
+        "singleSignal": 169,
+        "multipleBelowThreshold": 0,
+        "warning": 1
+      },
+      "PhiUSIIL": {
+        "noSignals": 48361,
+        "singleSignal": 835,
+        "multipleBelowThreshold": 0,
+        "warning": 0
+      }
+    },
+    "offlineModel": {
+      "trainingSource": "PhishStorm",
+      "validationSource": "ISCX-URL2016",
+      "inputs": {
+        "train": "549e19137753b5cecf9506fb13e9b9aa3776d09270f2ccb5dc9c29b1222cd07e",
+        "validation": "262cda62f9206b5782f69938b961e11b374581c5d67ac43b0c7f06b26007c2af",
+        "phishdataset": "58e4654e5e10587f297a258d7b7374b609752fabe90668917f511223e8655603",
+        "phiusiil": "0a639fd03aea6308c5b1c10c92aa23c2ce1505447a9137271865cd0badc9a59a",
+        "psl": "1e517643606d13f3eff2f0b10e76e2617a257784f0737cd1e75e11134b6b52c7"
+      },
+      "trainingRows": 10539,
+      "validationRows": 3274,
+      "excludedTrainDomainOverlap": 1658,
+      "excludedValidationDomainOverlap": 90,
+      "threshold": 0.7043898479454167,
+      "validation": {
+        "tp": 115,
+        "fp": 2,
+        "tn": 220,
+        "fn": 2937,
+        "precision": 0.9829059829059829,
+        "recall": 0.03768020969855832,
+        "f1": 0.07257810034711265,
+        "falsePositiveRate": 0.009009009009009009
+      },
+      "httpsHoldouts": {
+        "PhishDataset": {
+          "rows": 15356,
+          "candidate": {
+            "tp": 615,
+            "fp": 12,
+            "tn": 9677,
+            "fn": 5052,
+            "precision": 0.9808612440191388,
+            "recall": 0.10852302805717311,
+            "f1": 0.1954242135367016,
+            "falsePositiveRate": 0.0012385179069047372
+          },
+          "production": {
+            "warning": {
+              "tp": 3,
+              "fn": 5664,
+              "fp": 0,
+              "tn": 9689,
+              "precision": 1,
+              "recall": 0.0005293806246691371,
+              "f1": 0.0010582010582010583,
+              "falsePositiveRate": 0,
+              "falseNegativeRate": 0.9994706193753309
+            },
+            "model": {
+              "tp": 39,
+              "fn": 5628,
+              "fp": 1,
+              "tn": 9688,
+              "precision": 0.975,
+              "recall": 0.006881948120698782,
+              "f1": 0.01366742596810934,
+              "falsePositiveRate": 0.00010320982557539478,
+              "falseNegativeRate": 0.9931180518793012
+            },
+            "combined": {
+              "tp": 39,
+              "fn": 5628,
+              "fp": 1,
+              "tn": 9688,
+              "precision": 0.975,
+              "recall": 0.006881948120698782,
+              "f1": 0.01366742596810934,
+              "falsePositiveRate": 0.00010320982557539478,
+              "falseNegativeRate": 0.9931180518793012
+            }
+          }
+        },
+        "PhiUSIIL": {
+          "rows": 183188,
+          "candidate": {
+            "tp": 5421,
+            "fp": 8,
+            "tn": 134841,
+            "fn": 42918,
+            "precision": 0.9985264321237797,
+            "recall": 0.11214547259976416,
+            "f1": 0.2016441005802708,
+            "falsePositiveRate": 5.932561605944427e-05
+          },
+          "production": {
+            "warning": {
+              "tp": 36,
+              "fn": 48303,
+              "fp": 0,
+              "tn": 134849,
+              "precision": 1,
+              "recall": 0.0007447402718301992,
+              "f1": 0.0014883720930232557,
+              "falsePositiveRate": 0,
+              "falseNegativeRate": 0.9992552597281698
+            },
+            "model": {
+              "tp": 297,
+              "fn": 48042,
+              "fp": 11,
+              "tn": 134838,
+              "precision": 0.9642857142857143,
+              "recall": 0.006144107242599143,
+              "f1": 0.012210413797356465,
+              "falsePositiveRate": 8.157272208173587e-05,
+              "falseNegativeRate": 0.9938558927574008
+            },
+            "combined": {
+              "tp": 297,
+              "fn": 48042,
+              "fp": 11,
+              "tn": 134838,
+              "precision": 0.9642857142857143,
+              "recall": 0.006144107242599143,
+              "f1": 0.012210413797356465,
+              "falsePositiveRate": 8.157272208173587e-05,
+              "falseNegativeRate": 0.9938558927574008
+            }
+          }
+        }
+      },
+      "shipping": false
+    },
+    "github": {
+      "branchProtected": true,
+      "verifyRequired": true,
+      "strict": true,
+      "enforceAdmins": true,
+      "secretScanning": true,
+      "pushProtection": true,
+      "dependabotAlerts": true,
+      "dependabotSecurityUpdates": true,
+      "openDependabotAlerts": 0,
+      "pullRequest": 1,
+      "successfulPullRequestRun": 52269289829,
+      "mergedCommit": "6ec284f95e59986fcbf5870f00ef2a35773b5c0b"
+    },
+    "render": {
+      "plan": "free",
+      "deployedCommit": "778ecc3944d7b0dd5f041e89defd7dfb215cb925",
+      "healthStatus": 200,
+      "reputationStatus": 404,
+      "legacyThreatsStatus": 404,
+      "signedFixtureRoundTrip": "passed over loopback"
+    },
+    "certPolska": {
+      "httpStatus": 200,
+      "normalizedUniqueHosts": 129544,
+      "invalidRows": 0,
+      "remainingFreshnessSeconds": 148,
+      "installed": false
+    },
+    "tests": {
+      "unitPassed": 194,
+      "backendPassed": 20,
+      "chromiumPassed": 7,
+      "securityFunctionsCovered": 293,
+      "securityFunctionsTotal": 314
+    },
+    "openChecks": [
+      "HTTPS recall",
+      "Authorized live signed reputation",
+      "Native permissions and signed-in provider acceptance"
+    ]
   }
 }

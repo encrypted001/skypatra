@@ -1,5 +1,11 @@
 # Skypatra.ai 0.14.0 production readiness
 
+## HTTPS detection and feed follow-up · 28 December 2026
+
+**NO-GO for private beta.** The HTTPS warning policy recalled 0.053% and 0.073% on the two frozen URL datasets. The offline lexical candidate reached 10.85% and 11.21% on the deduplicated independent HTTPS holdouts. The proposed recall requirement is 80%. Native browser consent, signed-in provider checks and an approved hosted reputation feed remain open.
+
+Integration readiness is **86.36% (38 of 44 checks)**. GitHub branch protection and Dependabot controls are verified. The existing Render Free service is healthy and signed delivery passed a loopback round trip. [Detection and integration evidence](INTEGRATION_TEST_RESULTS.md) · [Remaining checklist](MANUAL_ACTIONS_REQUIRED.md)
+
 ## Current decision · 28 December 2026
 
 **NO-GO for private beta and extension publication.** The dedicated metadata service is live, and the extension successfully checked its ruleset and service status from a disposable test profile. The HTTPS warning policy detected 1 of 5,705 labeled phishing URLs in PhishDataset and 0 of 49,196 in PhiUSIIL. The trained local review cue reached 0.438% and 0.185% recall on those sets. The proposed recall gate is 80%.

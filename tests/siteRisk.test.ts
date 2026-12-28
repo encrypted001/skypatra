@@ -45,6 +45,7 @@ test("domain boundaries, spelling and Unicode are evaluated locally", () => {
 test("HTTPS warnings use concrete corroboration and keep benign sign-in paths quiet", () => {
   for (const [address, signals] of [
     ["https://gogle.co.uk/%6cogin.php", ["typo", "credentialPath"]],
+    ["https://gogle.co.uk/%4Cogin.php", ["typo", "credentialPath"]],
     ["https://paypal.com@fixture.example/", ["disguised", "brand"]],
     ["https://github.github.io/sign-in", ["brand", "credentialPath"]],
     ["https://apple.p\u0430ypal.example/", ["disguised", "homograph"]],

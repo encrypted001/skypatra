@@ -1,5 +1,38 @@
 # SkyPatra AI integration test results
 
+## HTTPS detection and feed follow-up · 28 December 2026
+
+**Private beta remains NO-GO.** In the baseline, PhishDataset had 5,535 HTTPS phishing URLs with zero indicators and 169 with one. PhiUSIIL had 48,361 with zero and 835 with one. Neither had a baseline HTTPS phishing URL with multiple indicators below the score threshold. Lowering the score alone would recover none of the baseline misses. The offline corpora have URL labels only, without page evidence or a loaded reputation snapshot.
+
+The revised policy recognizes brand claims in URL user information and explicit sign-in paths on lookalike hosts. It associates Unicode variants with the correct brand, selects the strongest brand evidence, handles the known two-label brand suffixes, and treats `github.io` as shared hosting. Popup, navigation and imported lists agree on canonical hostname normalization. The warning threshold and exact-host blocking rules still apply.
+
+| HTTPS warning | TP | FP | TN | FN | Precision | Recall | F1 | FPR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| PhishDataset before | 1 | 0 | 9,689 | 5,704 | 100% | 0.018% | 0.035% | 0% |
+| PhishDataset after | 3 | 0 | 9,689 | 5,702 | 100% | 0.053% | 0.105% | 0% |
+| PhiUSIIL before | 0 | 0 | 134,850 | 49,196 | Undefined | 0% | 0% | 0% |
+| PhiUSIIL after | 36 | 0 | 134,850 | 49,160 | 100% | 0.073% | 0.146% | 0% |
+
+### Offline lexical model
+
+The [runner](scripts/evaluate_https_model.py) fit on 10,539 PhishStorm rows and selected a threshold on 3,274 ISCX-URL2016 rows under a 1% validation false-positive ceiling. Public Suffix List grouping excluded 1,658 training rows and 90 validation rows with cross-split domain overlap. The runner removes duplicate URL identities and conflicting labels and recalculates features from the URL field. Neither HTTPS holdout was used for fitting or selecting the threshold. Their deduplicated model denominators differ from the full policy rerun above. No listed website was visited. [Transfer corpora](https://zenodo.org/records/23338781) · [Public Suffix List](https://publicsuffix.org/list/)
+
+| Offline model | TP | FP | TN | FN | Precision | Recall | F1 | FPR |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ISCX validation | 115 | 2 | 220 | 2,937 | 98.29% | 3.77% | 7.26% | 0.90% |
+| PhishDataset HTTPS holdout | 615 | 12 | 9,677 | 5,052 | 98.09% | 10.85% | 19.54% | 0.124% |
+| PhiUSIIL HTTPS holdout | 5,421 | 8 | 134,841 | 42,918 | 99.85% | 11.21% | 20.16% | 0.006% |
+
+On the same deduplicated holdouts, the existing manual cue recalled 0.688% and 0.614%. The candidate's recall falls short of the 80% gate. The experimental weights are outside the shipped extension.
+
+### Feed, backend and regression evidence
+
+- CERT Polska returned HTTP 200 with 129,544 unique normalized hostnames, zero invalid rows and 148 seconds of remaining freshness. This was a read-only probe. Live URLhaus and PhishTank still require operator access and approved data-use scope. CERT Polska's refresh and withdrawal requirements exceed the browser's hourly manual and daily automatic update cadence. [CERT Polska](https://cert.pl/en/warning-list/)
+- A disposable FastAPI instance served a signed `.example` fixture through both reputation endpoints. The extension verifier accepted the correct signature, rejected a tampered signature, and cleared matches on expiry and signed withdrawal. Health remained 200. The backend checks digest and time window on delivery, including cache hits.
+- The existing Free Render deployment at `778ecc3` returned HTTP 200 on health and metadata. The first health request took 18 seconds and warm metadata requests about 0.5 seconds. Both reputation aliases returned 404 without an approved hosted envelope. The deployed revision predates the new expiry guard. [Live health](https://skypatra-ai-metadata-0tqa.onrender.com/health)
+- Local checks passed 194 JavaScript tests, 20 Python tests and seven Chromium Playwright tests. Security function coverage was 293/314 (93.31%). Type checking, formatting, lint and the credential scan passed. The hosted PR ran Chromium, Firefox, backend, build, package, advisory, secret and static checks before protected merge. [Hosted PR run](https://github.com/encrypted001/skypatra/actions/runs/52269289829)
+- GitHub verified strict protection on `main`, including the Actions `verify` job, administrator enforcement and blocks on force pushes and deletion. Secret scanning, push protection, Dependabot alerts and Dependabot security updates were enabled. The open Dependabot alerts query returned no entries. [Integration pull request](https://github.com/encrypted001/skypatra/pull/1)
+
 ## GitHub and Render re-audit · 28 December 2026
 
 | Check | Current evidence |
