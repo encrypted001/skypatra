@@ -1,5 +1,22 @@
 # SkyPatra AI integration test results
 
+## GitHub and Render re-audit · 28 December 2026
+
+| Check | Current evidence |
+| --- | --- |
+| GitHub | Verified `encrypted001/skypatra`, the public repository and the local `origin/main` tracking branch. GitHub reported administrator access, secret scanning and push protection enabled, no default-branch protections or active rulesets, and no release tags. |
+| Render source | The dedicated Free Python service deploys `encrypted001/skypatra` from `main` at `778ecc3944d7b0dd5f041e89defd7dfb215cb925`. Root directory is `backend`. The build installs `requirements.txt` and runs `pip check`. Uvicorn starts `main:app` on `0.0.0.0:$PORT`. The prior mismatch was a separate AI Sentinel repository and service. [Skypatra Blueprint](https://dashboard.render.com/blueprint/exs-dcp29savcj2c73a7dl2g) |
+| Live metadata | HTTP redirected to HTTPS with 301. Health, status and rules version returned 200. The production extension showed Available and ruleset 5.0.0 with a host grant declared in a disposable fixture profile. Unlisted web origins and unlisted extension preflight returned 403. The limiter returned 429 with `Retry-After: 60` after 60 successful requests. Health stayed 200 and the metadata route recovered after the window. [Health endpoint](https://skypatra-ai-metadata-0tqa.onrender.com/health) |
+| Signed updates and database | Hosted reputation, legacy threats and signed rules returned 404. No live artifact was installed. Local regressions cover signature verification, rotation, withdrawal, expiry, cache, deduplication, storage rollback and offline behavior. |
+| Live source boundaries | CERT Polska returned 200 via HTTPS. The response contained 129,541 unique normalized hostnames, no invalid rows and about 90 seconds of remaining freshness. No hostnames were retained or visited. Payload authenticity was limited to TLS and no snapshot was installed. No authorized URLhaus or PhishTank key was available to the operator process. [CERT Polska](https://cert.pl/en/warning-list/) · [URLhaus](https://urlhaus.abuse.ch/api/) · [PhishTank](https://phishtank.org/developer_info.php) |
+| Local regression | 193 JavaScript unit tests and 18 Python tests passed. Security function coverage was 286/306 (93.46%). Types, lint, format, Python compilation, npm and Python advisory checks, Gitleaks and the three local Semgrep rules passed. |
+| Browser fixtures | Chrome, Edge and Brave passed 7/7 each. Bundled Chromium passed the six existing cases and the new denied-metadata case in the focused permissions run. Firefox 162.0.2 passed the revised smoke test. Native prompt decisions and signed-in provider behavior remain manual. |
+| Hosted verification | Run 52263497510 succeeded for `80585fe96dcebf5fe395264c156a4fff359bb7f8`. The hosted job passed seven Chromium tests, Firefox 162.0.1 smoke, 18 Python tests, the production builds, dependency audits, the credential scan and three Semgrep rules. [Hosted run](https://github.com/encrypted001/skypatra/actions/runs/52263497510) |
+| Release provenance | Five retained ZIPs passed their recorded SHA-256, ZIP integrity and version checks. The new local 0.14.0 candidates were built from the committed source with checkout conversion disabled. Using classic zlib 1.3.1 produced byte-for-byte agreement with all five hosted ZIP digests and all 146 member digests. Package scans passed. The Chrome ZIP SHA-256 is `dc4f722ac65875ac471a97574ac955a64b12ab3e0ff881fef693de7f526abb53`. Candidate ZIPs stayed local. [Hosted manifest and checksums](https://github.com/encrypted001/skypatra/actions/runs/52263497510/artifacts/18036119857) |
+| Independent detection | Reproduced the two frozen URL datasets below without visiting URLs. HTTPS warning recall was 0.018% and 0%. The trained manual cue returned 0.438% and 0.185% recall, with 89.22% precision on the PhiUSIIL HTTPS subset. The proposed recall and precision gates failed. Controlled page, blocking, evidence and URL redaction tests passed. |
+
+## Historical validation checkpoints
+
 ## Final validation checkpoint
 
 The updated 0.14.0 candidate passed 193 unit tests and 18 Python tests. Security function coverage was 286/306 (93.46%) and nested V8 range coverage was 528/700 (75.43%). Types, lint, formatting, Python compilation, dependency consistency and the SkyPatra Free Blueprint schema passed. npm and pip-audit reported zero known vulnerabilities. Gitleaks reported zero unreviewed findings. Semgrep reported zero findings in 72 targets under three rules.

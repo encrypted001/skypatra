@@ -1,5 +1,27 @@
 # SkyPatra AI integration queue
 
+## GitHub and Render re-audit · 28 December 2026
+
+**75% → 84.09% (33 → 37 of 44 checks).** Each workstream has four checks.
+
+| Integration | Previous | Current | Evidence and remaining requirement |
+| --- | ---: | ---: | --- |
+| Browser | 75% | 75% | Chrome, Edge, Brave and Chromium fixture paths passed. Native consent, signed-in layouts and desktop acceptance remain open. |
+| Database | 100% | 100% | Local IndexedDB, browser storage and snapshot regressions passed. |
+| FastAPI | 100% | 100% | Backend tests passed. Hosted metadata is healthy. |
+| Render | 75% | 75% | Dedicated Free service verified from the Skypatra repo. The live signed-feed path and a native production-profile grant remain open. |
+| Threat intelligence | 50% | 50% | Fresh CERT Polska response verified in memory. Provider permissions, live signed delivery and operational withdrawal remain open. |
+| Security engine | 75% | 75% | Controlled security regressions passed. Independent URL-only detection failed the proposed acceptance gate. |
+| ML | 75% | 75% | Trained logistic review cue reproduced. Independent recall and precision remain below acceptance criteria. |
+| GitHub | 25% | 75% | Repository, branch, history, synchronized revisions and secret protection verified. Branch protection and a release tag were absent. |
+| GitHub Actions | 75% | 100% | Hosted browser, backend, package and security checks passed for `80585fe`. [Run 52263497510](https://github.com/encrypted001/skypatra/actions/runs/52263497510) |
+| Playwright | 100% | 100% | Existing fixture tests and the new metadata permission denial case passed. |
+| Packaging | 75% | 100% | Five retained ZIPs passed integrity checks. All five new ZIPs match the hosted package hashes and per-file manifest. |
+
+**NO-GO for private beta.** See the [test results](INTEGRATION_TEST_RESULTS.md) and [remaining checklist](MANUAL_ACTIONS_REQUIRED.md).
+
+## Historical integration checkpoints
+
 ## Final pending review
 
 **75% → 75% (33 of 44 checks).** The independent evaluation is complete but failed acceptance. Live CERT Polska connectivity passed without an installed feed. The SkyPatra-only Blueprint and local release provenance tooling passed validation. The remaining gates are external approvals, live signed delivery, a confirmed Git revision and hosted workflow, native acceptance and improved detection. AI Sentinel infrastructure is excluded.

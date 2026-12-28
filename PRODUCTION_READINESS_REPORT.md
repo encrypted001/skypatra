@@ -1,5 +1,15 @@
 # Skypatra.ai 0.14.0 production readiness
 
+## Current decision · 28 December 2026
+
+**NO-GO for private beta and extension publication.** The dedicated metadata service is live, and the extension successfully checked its ruleset and service status from a disposable test profile. The HTTPS warning policy detected 1 of 5,705 labeled phishing URLs in PhishDataset and 0 of 49,196 in PhiUSIIL. The trained local review cue reached 0.438% and 0.185% recall on those sets. The proposed recall gate is 80%.
+
+Signed live reputation, signed-in provider layouts, native browser consent prompts, and beta ownership and rollback sign-off remain open. Controlled fixture testing can continue. See the [current evidence](INTEGRATION_TEST_RESULTS.md) and [remaining checklist](MANUAL_ACTIONS_REQUIRED.md).
+
+The hosted security workflow passed and the five local 0.14.0 ZIPs matched its recorded hashes on commit `80585fe`. These packages are ready for controlled verification. [Hosted workflow](https://github.com/encrypted001/skypatra/actions/runs/52263497510)
+
+## Historical readiness decisions
+
 **NO-GO for public and hosted release.** The optional backend can be built and smoke-tested locally. A live production origin, owner-approved threat data and native release evidence are still needed. The [Phase 14 report](PHASE_14_REPORT.md) records the private beta decision and test results.
 
 **NO-GO for Phase 15 beta.** Controlled offline engineering checks with synthetic data may continue. A cohort, signed release provenance, owner approval, hosted verification and independent detection evidence remain open. [Beta test plan](BETA_TEST_PLAN.md)

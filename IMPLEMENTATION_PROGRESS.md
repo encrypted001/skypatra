@@ -1,5 +1,13 @@
 # SkyPatra AI implementation progress
 
+## GitHub and Render re-audit · 28 December 2026
+
+- Verified the public `encrypted001/skypatra` repository and its `main` remote. Secret scanning and push protection are enabled. No branch protection, active ruleset, or release tag was found.
+- Verified the dedicated Render Free metadata service, its GitHub source and deployed commit. The extension completed a real metadata check with an isolated test grant. Optional signed routes returned HTTP 404 because an approved snapshot is still pending.
+- Changed the Firefox smoke harness to use the initial browser tab after hosted BiDi timed out opening a second tab. Added a regression for denied metadata permission and a workflow artifact containing release hashes and provenance.
+- Hosted CI passed for `80585fe`. Rebuilt the five 0.14.0 ZIPs from that revision and matched the hosted SHA-256 and file manifests. The canonical ZIPs and build provenance are under `releases/canonical-0.14.0-80585fe`. [Hosted run](https://github.com/encrypted001/skypatra/actions/runs/52263497510)
+- Reproduced the independent URL benchmarks without visiting the listed sites. The trained manual cue and the warning policy remain below acceptance thresholds. The [integration test record](INTEGRATION_TEST_RESULTS.md) tracks the current evidence.
+
 ## Resume checkpoint
 
 ### Final pending integration review

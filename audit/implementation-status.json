@@ -1808,41 +1808,166 @@
   "nextTask": "P0-01",
   "integrationReview": {
     "date": "2026-12-28",
-    "scope": "SkyPatra AI 0.14.0 final pending integration checks",
+    "scope": "SkyPatra AI 0.14.0 GitHub and Render integration re-audit",
     "historicalPhaseScoresPreserved": true,
     "checksPerIntegration": 4,
     "previousChecksPassed": 33,
-    "checksPassed": 33,
+    "checksPassed": 37,
     "totalChecks": 44,
     "previousCompletionPercentage": 75,
-    "completionPercentage": 75,
-    "completedIntegrations": 4,
+    "completionPercentage": 84.09,
+    "completedIntegrations": 5,
     "integrationsWithLocalExecutionEvidence": 9,
     "integrations": {
-      "browser": {"previous": 75, "current": 75, "pending": "Native prompts and authorized accounts"},
-      "database": {"previous": 100, "current": 100, "status": "Verified locally"},
-      "fastapi": {"previous": 100, "current": 100, "status": "Verified locally"},
-      "render": {"previous": 75, "current": 75, "pending": "Approved dedicated SkyPatra service"},
-      "threatIntelligence": {"previous": 50, "current": 50, "pending": "Provider rights and signed live delivery"},
-      "securityEngine": {"previous": 75, "current": 75, "pending": "Independent acceptance thresholds failed"},
-      "ml": {"previous": 75, "current": 75, "pending": "Independent acceptance thresholds failed"},
-      "github": {"previous": 25, "current": 25, "pending": "Authorized repository and protections"},
-      "githubActions": {"previous": 75, "current": 75, "pending": "Hosted execution on approved commit"},
-      "playwright": {"previous": 100, "current": 100, "status": "Controlled fixtures verified"},
-      "packaging": {"previous": 75, "current": 75, "pending": "Commit and workflow provenance"}
+      "browser": {
+        "previous": 75,
+        "current": 75,
+        "pending": "Native prompts and authorized accounts"
+      },
+      "database": {
+        "previous": 100,
+        "current": 100,
+        "status": "Verified locally"
+      },
+      "fastapi": {
+        "previous": 100,
+        "current": 100,
+        "status": "Verified locally"
+      },
+      "render": {
+        "previous": 75,
+        "current": 75,
+        "pending": "Hosted signed artifact and native production-profile grant"
+      },
+      "threatIntelligence": {
+        "previous": 50,
+        "current": 50,
+        "pending": "Provider rights, reviewed host list and live signed delivery"
+      },
+      "securityEngine": {
+        "previous": 75,
+        "current": 75,
+        "pending": "Independent acceptance thresholds failed"
+      },
+      "ml": {
+        "previous": 75,
+        "current": 75,
+        "pending": "Independent acceptance thresholds failed"
+      },
+      "github": {
+        "previous": 25,
+        "current": 75,
+        "pending": "Default-branch protection and a release tag"
+      },
+      "githubActions": {
+        "previous": 75,
+        "current": 100,
+        "status": "Hosted run succeeded"
+      },
+      "playwright": {
+        "previous": 100,
+        "current": 100,
+        "status": "Controlled fixtures verified"
+      },
+      "packaging": {
+        "previous": 75,
+        "current": 100,
+        "status": "Five byte-identical CI package hashes verified"
+      }
     },
-    "tests": {"unitPassed": 193, "backendPassed": 18, "securityFunctionsCovered": 286, "securityFunctionsTotal": 306,
-      "browserMatrix": {"chromium": 6, "chrome": 6, "edge": 6, "brave": 6}, "firefoxSmoke": "passed"},
+    "tests": {
+      "unitPassed": 193,
+      "backendPassed": 18,
+      "securityFunctionsCovered": 286,
+      "securityFunctionsTotal": 306,
+      "browserMatrix": {
+        "chromiumExistingSuite": 6,
+        "chromiumFocusedPermissionCases": 2,
+        "chrome": 7,
+        "edge": 7,
+        "brave": 7
+      },
+      "firefoxSmoke": "passed locally on 162.0.2",
+      "semgrep": {
+        "rules": 3,
+        "targets": 70,
+        "findings": 0
+      },
+      "hosted": {
+        "unitPassed": 193,
+        "backendPassed": 18,
+        "chromiumPassed": 7,
+        "firefoxSmoke": "passed on 162.0.1"
+      }
+    },
     "independentEvaluation": {
-      "phishDataset": {"rows": 20000, "phishing": 10000, "warningHits": 40, "modelHits": 64, "warningFalsePositives": 1, "modelFalsePositives": 1},
-      "phiUSIIL": {"rows": 235795, "phishing": 100945, "warningHits": 188, "modelHits": 279, "warningFalsePositives": 0, "modelFalsePositives": 11},
+      "phishDataset": {
+        "rows": 20000,
+        "phishing": 10000,
+        "warningHits": 40,
+        "modelHits": 64,
+        "warningFalsePositives": 1,
+        "modelFalsePositives": 1
+      },
+      "phiUSIIL": {
+        "rows": 235795,
+        "phishing": 100945,
+        "warningHits": 188,
+        "modelHits": 279,
+        "warningFalsePositives": 0,
+        "modelFalsePositives": 11
+      },
       "acceptance": "failed"
     },
-    "certPolska": {"httpsStatus": 200, "uniqueDomains": 129539, "installed": false},
-    "release": {"version": "0.14.0", "manifest": "releases/final-validation-0.14.0/ARTIFACT_MANIFEST.json", "commit": null, "hostedRun": null, "published": false},
-    "render": {"proposedService": "skypatra-ai-metadata", "plan": "free", "deployed": false, "aiSentinelExcluded": true},
+    "certPolska": {
+      "httpsStatus": 200,
+      "uniqueDomains": 129541,
+      "invalidRows": 0,
+      "secondsUntilStale": 90,
+      "installed": false
+    },
+    "release": {
+      "version": "0.14.0",
+      "manifest": "releases/canonical-0.14.0-80585fe/ARTIFACT_MANIFEST.json",
+      "commit": "80585fe96dcebf5fe395264c156a4fff359bb7f8",
+      "hostedRun": 52263497510,
+      "published": false,
+      "hostedRunConclusion": "success",
+      "hostedArtifactId": 18036119857,
+      "hostedArtifactSha256": "e89929386897b2db28aae361a954832f57d7286d1ba1693ce3607aa5eccfefbc",
+      "matchingArchives": 5,
+      "matchingMembers": 146,
+      "chromeSha256": "dc4f722ac65875ac471a97574ac955a64b12ab3e0ff881fef693de7f526abb53",
+      "firefoxSha256": "9d5ef84d0644d3fbb1bac79adffd6f03651a54cc35abd86b51241e8b48fff09e"
+    },
+    "render": {
+      "project": "Skypatra",
+      "environment": "Production",
+      "service": "skypatra-ai-metadata-0tqa",
+      "origin": "https://skypatra-ai-metadata-0tqa.onrender.com",
+      "plan": "free",
+      "deployed": true,
+      "commit": "778ecc3944d7b0dd5f041e89defd7dfb215cb925",
+      "rootDir": "backend",
+      "signedRoutesStatus": 404,
+      "unlistedOriginStatus": 403,
+      "rateLimiterVerified": true,
+      "extensionMetadataCheck": "isolated host grant",
+      "aiSentinelExcluded": true
+    },
     "additionalCostINR": 0,
     "privateBeta": "NO-GO",
-    "phase15Started": false
+    "phase15Started": false,
+    "sourceHistoryAvailable": true,
+    "github": {
+      "repository": "encrypted001/skypatra",
+      "defaultBranch": "main",
+      "public": true,
+      "branchProtected": false,
+      "activeRulesets": 0,
+      "releaseTags": 0,
+      "secretScanning": true,
+      "pushProtection": true
+    }
   }
 }
