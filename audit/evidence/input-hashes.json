@@ -1,0 +1,638 @@
+﻿[
+    {
+        "path":  "extension\\public\\DEPENDENCY-LICENSES.txt",
+        "sha256":  "BB1950AAC50EF15E46B08AD74CFDBD33A71C6B577A18788228CEE4112C329753"
+    },
+    {
+        "path":  "extension\\public\\INTER-LICENSE.txt",
+        "sha256":  "3B0A5FCA3D17942CDE889069889DEDBBBD075E9B599968C82A95F4D944E9B345"
+    },
+    {
+        "path":  "extension\\public\\manifest.json",
+        "sha256":  "27C6EB258AFA84A1D5FEB755697A1D351336DD7FDFA8D4C30318B56607DA8A2F"
+    },
+    {
+        "path":  "extension\\public\\icons\\128.png",
+        "sha256":  "919CF33BE43AE2EA2F30C045618083FD3D3722D4E5FC206980563B99C0DFF555"
+    },
+    {
+        "path":  "extension\\public\\icons\\16.png",
+        "sha256":  "1C919F4D96FF16735937E937161ADA083A6F0F6234DD6A886EF1D1D9F7624B5B"
+    },
+    {
+        "path":  "extension\\public\\icons\\32.png",
+        "sha256":  "D116030D89E44930EE058579A44B3E9D272DE5AA792E3B772A78A58E01251851"
+    },
+    {
+        "path":  "extension\\public\\icons\\48.png",
+        "sha256":  "EE3382E525636920AA2ABB24B458684E3A8B5489559B3CAB9F326E9FC5ADBB58"
+    },
+    {
+        "path":  "extension\\src\\App.tsx",
+        "sha256":  "CC04FC5BB256CE492A05249A58A5CA8F0265D43CFD5A9EF179D1146C4528010D"
+    },
+    {
+        "path":  "extension\\src\\auditModel.ts",
+        "sha256":  "94B807DFDF41C96ABC7104920806AAC8798796C565FB46A9589E6344417FC66C"
+    },
+    {
+        "path":  "extension\\src\\AuditPanel.tsx",
+        "sha256":  "07BE7C792D2034C085C0E69CDC99B96FC26A88645F8452DAAA92179BD80E1793"
+    },
+    {
+        "path":  "extension\\src\\background.ts",
+        "sha256":  "0912ED661CA650EFCD7407436459339D5604F95CBEB1CC7A3DB2BE7DB300A764"
+    },
+    {
+        "path":  "extension\\src\\BrowserProtection.tsx",
+        "sha256":  "1C253D938542D6BB43B6DD3B7575AF1AAC90649B6F51C95D70F1442B19610C61"
+    },
+    {
+        "path":  "extension\\src\\client.ts",
+        "sha256":  "7CDB10486CE262F6EBB8EB08715864C81C9BEC24C1F3416100B211268D88AE0F"
+    },
+    {
+        "path":  "extension\\src\\CustomProtection.tsx",
+        "sha256":  "1DCEDA16190FA54937D7BF9A61ECE66E448FEE58AEDE8EEFB3720C3D1DCEBC6C"
+    },
+    {
+        "path":  "extension\\src\\Diagnostics.tsx",
+        "sha256":  "185699CE862C5961CF506F26F199BBF2C3FB769D7F6062E34D185776951867E7"
+    },
+    {
+        "path":  "extension\\src\\inspection.worker.ts",
+        "sha256":  "367D7659F58EB3FFDFFF05616DB4F5E47C96D2C706063F69CC6AF87F57136A7D"
+    },
+    {
+        "path":  "extension\\src\\InspectionPanel.tsx",
+        "sha256":  "498E47F8A79BF15CCB15F773352A8F5306E41DCEB7F8DFF9568D0FA8E8FD4417"
+    },
+    {
+        "path":  "extension\\src\\main.tsx",
+        "sha256":  "66C3CC7D9484C8A0C6D2651680DD056C0496D6F85B3DADC92F170F5E099CDDA8"
+    },
+    {
+        "path":  "extension\\src\\messages.ts",
+        "sha256":  "929DCFAF16D11E86E615DBFFA5AD66B11748C16BA7AF90CB2866FC5E0D85B283"
+    },
+    {
+        "path":  "extension\\src\\notifications.ts",
+        "sha256":  "E0380ABB0B68A27AEE07FD3A31CF160F15C556D826FDB9FB190837C76D6BFB89"
+    },
+    {
+        "path":  "extension\\src\\Overview.tsx",
+        "sha256":  "98E211BD04B72AC4E14230056E995E55025A4978DC92EC005BA49C8D7ACC7B2D"
+    },
+    {
+        "path":  "extension\\src\\PageCheck.tsx",
+        "sha256":  "7B20C56C30DE29792BCB0CDA09955E584FBBD26D72670AE9A5272510B3D0BEF6"
+    },
+    {
+        "path":  "extension\\src\\pageSignals.ts",
+        "sha256":  "1F495F6BB7329C0FFEF1EA27998B71903FA81275FFCC2CB25815CBC4EF461500"
+    },
+    {
+        "path":  "extension\\src\\PolicyPanel.tsx",
+        "sha256":  "3776B204DDBBC66021A0B9FAB38AB5B9DDF5EDFB03153623D4A6A430A5F33E6D"
+    },
+    {
+        "path":  "extension\\src\\popup.tsx",
+        "sha256":  "926925C16EDBF598863EF0CA0F951A778797C8DDF25EA78A58FD5242628996FF"
+    },
+    {
+        "path":  "extension\\src\\PrivacyCenter.tsx",
+        "sha256":  "DF51A9F1B8FAE7B2751C92F0D5F9B7FC43E6D2F35F985A16560EAC6A3B699D85"
+    },
+    {
+        "path":  "extension\\src\\RedactionSettings.tsx",
+        "sha256":  "FD9E991DBBF566B8043F998082F627458AF2D6B0C48672ED737AA28ADF4D5EE8"
+    },
+    {
+        "path":  "extension\\src\\SettingsPortability.tsx",
+        "sha256":  "BD41B23B250FA262A41A70D724606D5F9BA7E92F7D1CA7A8C293988DB2B78CBD"
+    },
+    {
+        "path":  "extension\\src\\Setup.tsx",
+        "sha256":  "4F00901867B3152C988F673828A5908CA019E333DCA395EA875F2C97AF6EAB4A"
+    },
+    {
+        "path":  "extension\\src\\SiteDashboard.tsx",
+        "sha256":  "D2E86753F484FF15F757775D826C37F0F9E36C336F4711BA314ABD07F8957D69"
+    },
+    {
+        "path":  "extension\\src\\siteDatabase.ts",
+        "sha256":  "A46D248A8C433FA81FA9F18ADAE75BD754A5A43E75394FCC827C5BDF7C7B6E3C"
+    },
+    {
+        "path":  "extension\\src\\siteService.ts",
+        "sha256":  "3934641C2666AEF17FA0314A590D2DDE36848DADE514C8FA3CC5856409704B2B"
+    },
+    {
+        "path":  "extension\\src\\styles.css",
+        "sha256":  "151DD401CA1D074767C1CB6064C1C3B563CE23E74A2F282A58215663F2293B08"
+    },
+    {
+        "path":  "extension\\src\\ThreatSettings.tsx",
+        "sha256":  "F8734C9CE17FEEA151F702DFBE5D4363DF10DEA783E3C9A5224E43E055628996"
+    },
+    {
+        "path":  "extension\\src\\ui.tsx",
+        "sha256":  "4E461E64115B4E82E5EF8357A810317ABE6DF0513CC8ABB65558C29DCE745064"
+    },
+    {
+        "path":  "extension\\src\\useAuditHistory.ts",
+        "sha256":  "6B5ECC41EDAF95BDB0B6B9CD358472F85F594C9F1E2B2B7667F1890EFE26AFB3"
+    },
+    {
+        "path":  "extension\\src\\webext.ts",
+        "sha256":  "17D2BB983C0F653AACEE35E4DFA23C48EDAF308234FC5D1206985EB978861E68"
+    },
+    {
+        "path":  "extension\\src\\backend\\contracts.ts",
+        "sha256":  "BB51BBFB966E79DB8950AF60D93E0EC6F2D3C621ACB20F90481E3759F651EF4F"
+    },
+    {
+        "path":  "extension\\src\\backend\\status.ts",
+        "sha256":  "696E63A06770F394A4A68CE3531BD54A8C41EE92D75082792D2E7C9A633BDD73"
+    },
+    {
+        "path":  "extension\\src\\inference\\contracts.ts",
+        "sha256":  "48AD3209E7F9004FD80BF0CC6EB9E040F77719154FEFD775A29414DB1F63F104"
+    },
+    {
+        "path":  "extension\\src\\providers\\adapter.ts",
+        "sha256":  "2E35F1E82947E52C47FCC23B263732E19DD13A03E5847913B73149ADF98C0037"
+    },
+    {
+        "path":  "extension\\src\\providers\\broker.ts",
+        "sha256":  "E2CA55528548241C16C86D665AF06B9AAC557ED03BA36F468F5D6E29F4A2E190"
+    },
+    {
+        "path":  "extension\\src\\providers\\catalog.ts",
+        "sha256":  "514ABBA181F7C59E8B52307E11BDA54CC507DA1203C305BBCC6FAC31DD6C114C"
+    },
+    {
+        "path":  "extension\\src\\providers\\content.ts",
+        "sha256":  "6EFD476B2B65CA6FA708A89023B5D8AF25887257C3CBAEB56006680132D34C70"
+    },
+    {
+        "path":  "extension\\src\\providers\\custom.ts",
+        "sha256":  "574D1B03CA362EDDCB71397231DE4F0224CC54E68131A020CAB105E4C765D20A"
+    },
+    {
+        "path":  "extension\\src\\providers\\dialog.ts",
+        "sha256":  "9B8332A2A243C233431017CB9E32CA1C237C153BDD27CBD4DACB35E3FCDBC342"
+    },
+    {
+        "path":  "extension\\src\\providers\\protocol.ts",
+        "sha256":  "E2C577CAF4517EFD296F77A147146D988A970E7A0A080D6176E2D9961617BBD9"
+    },
+    {
+        "path":  "extension\\src\\storage\\audit.ts",
+        "sha256":  "EA98CA710F1ECB69107BFA219945B50DA0822A59D763A88A3342FC8214432007"
+    },
+    {
+        "path":  "extension\\src\\storage\\preferences.ts",
+        "sha256":  "E40D10F3055525AA0B51624218B531DFEB6A8C67151FD1DBDB7AE3350A50CAD3"
+    },
+    {
+        "path":  "security\\categories.ts",
+        "sha256":  "688C38CE7F21309D086F7D444A43A45A6B257F886D9DBCCE6CC3AC7B02A79CBC"
+    },
+    {
+        "path":  "security\\checksums.ts",
+        "sha256":  "941AE645185C3CF12CE844D6B8AB848B36731D17D186CD8D97CCF79B814E9173"
+    },
+    {
+        "path":  "security\\context.ts",
+        "sha256":  "A445FABE119FA8A490298BC82644C45C98B9E3C1BCF269AEBA369D06853A4BF6"
+    },
+    {
+        "path":  "security\\contracts.ts",
+        "sha256":  "6C188E2DDB9DAD4A6A0D9B42D7932F3801EE6D166CDA8D7688AF837CE8AD38AD"
+    },
+    {
+        "path":  "security\\entropy.ts",
+        "sha256":  "6DE70D3649B26E65A79E86403FBA70E962F6C453A94E9CFA54404BC645EF12E8"
+    },
+    {
+        "path":  "security\\formats.ts",
+        "sha256":  "DDA6F690ED5271CD5927CEEE0513F1C0C4ACECACCABC56F2C24DEE699F563500"
+    },
+    {
+        "path":  "security\\index.ts",
+        "sha256":  "21CB6862272DB4C64377393843E273BA52A6F61B8A3ED6A2E1FB2691B7042A07"
+    },
+    {
+        "path":  "security\\intelligence.ts",
+        "sha256":  "F77D9BB6AB6E9346F5D9B825E43EFFEA434722435B3A922D9C0780308D02AD70"
+    },
+    {
+        "path":  "security\\normalize.ts",
+        "sha256":  "E2E3F7534A8B4AB9CF63EE04400E97D726FC2047CFBA1D2010ED253620B21D5C"
+    },
+    {
+        "path":  "security\\policy.ts",
+        "sha256":  "FD0EB317AF8ED8AE3C67B1C72B465060EC160FA01F310A871C079C087DCFFB85"
+    },
+    {
+        "path":  "security\\redaction.ts",
+        "sha256":  "D47831A4E05C46AF694772AC7E9373649EA46710D381C9A0C87785AA4D60CC82"
+    },
+    {
+        "path":  "security\\risk.ts",
+        "sha256":  "66ABE099A404B7C31CFE4F9BE8386B2A5A5531E006A0241E28F2D3658DB19568"
+    },
+    {
+        "path":  "security\\ruleset.json",
+        "sha256":  "90DBB253E098A353F328458C8781CE8D915EDED99437B13FD669D38808A7394B"
+    },
+    {
+        "path":  "security\\secret-catalog.ts",
+        "sha256":  "5E11A2BE41816060EFD5C6608CABD5E510C388ED0BD17BE2B787EC13D5C4F21D"
+    },
+    {
+        "path":  "security\\siteRisk.ts",
+        "sha256":  "EF8133414C15D53EBE2F4D278A1D5350436E523DC5919EFA7D5DA4BE182518FC"
+    },
+    {
+        "path":  "security\\version.ts",
+        "sha256":  "9D38C7CA97BEFA98138D0604BDFBF208B9F963878FDC679A54928E0653DD1462"
+    },
+    {
+        "path":  "security\\rules\\entropy-rule.ts",
+        "sha256":  "D54231B185B1992B9F61C990A38C8743775F28C7FC1C0A86D0EE9823155FFFBD"
+    },
+    {
+        "path":  "security\\rules\\financial.ts",
+        "sha256":  "A19AC9ECE604D9056F1A91C0207ABE46EE1C91AC7F72B739E80529527E37AFBA"
+    },
+    {
+        "path":  "security\\rules\\index.ts",
+        "sha256":  "73276BCD61E1BFFB0D64C5BF9E68BA04FFE14684879662C4CF2580B6B818302A"
+    },
+    {
+        "path":  "security\\rules\\personal.ts",
+        "sha256":  "18CFFE7C4BA1741A20BF2AEA7BBB788DD9F87486A8DA443F873B05EFDAFEA9A0"
+    },
+    {
+        "path":  "security\\rules\\providers.ts",
+        "sha256":  "DC4A942D9E420722DA498E477420A02332973E389F777F831EF40DA2F1B227D0"
+    },
+    {
+        "path":  "security\\rules\\technical.ts",
+        "sha256":  "F98D1BA65B70215E1A38114887630BA8CA64ADB53F6B62E3103D69F609095293"
+    },
+    {
+        "path":  "security\\rules\\types.ts",
+        "sha256":  "BE84A1648847D69B1BC696899EF9BFEC61129C01BF00E89485D6AC4F32FFDD88"
+    },
+    {
+        "path":  "security\\threats\\catalog.ts",
+        "sha256":  "8263A2F55ABC00F4799CE1EAA3B0F6CE454EF99A8092416751D60A0DD7A42357"
+    },
+    {
+        "path":  "security\\threats\\inspect.ts",
+        "sha256":  "28A690BBCB0030D67E7B13A145E772FB95021FEF9F4836BE0C4A25137C81C95F"
+    },
+    {
+        "path":  "security\\threats\\policy.ts",
+        "sha256":  "652DEA40935441903E10C6C4EE8FF2B0160A6BB14A4E51FFA3F3193B90F120AC"
+    },
+    {
+        "path":  "security\\threats\\rules.ts",
+        "sha256":  "16EE46510CA680F797CAE74674096A0A295872A6B4AC20D283F5E5A3AECAF13B"
+    },
+    {
+        "path":  "security\\threats\\text.ts",
+        "sha256":  "8F83AB30B99B2E3A0633B43C7C40263CB0C3B417C3F99D0454E3B39CA752BED3"
+    },
+    {
+        "path":  "tests\\browser.test.ts",
+        "sha256":  "6BE97EB18836C4D08DBF44863B5EDAF4530DBD4017AAC958090B8FC15BE5E8F1"
+    },
+    {
+        "path":  "tests\\dlp.test.ts",
+        "sha256":  "66F6DDF7778096F4BC90C2A2475BE62CAB052A19BFFA57C95B9EC38DC173367D"
+    },
+    {
+        "path":  "tests\\firefox-smoke.mjs",
+        "sha256":  "F8CB8FF9FA53FDD25969DCE32B390D0BBEB56AB4E13B79873EF9C78E2B00AE03"
+    },
+    {
+        "path":  "tests\\firefox_smoke.py",
+        "sha256":  "1BD83FCC2CDBEC3569BD05205DBB5407F59EFBFF6F85DDA13D200623D67DB6F8"
+    },
+    {
+        "path":  "tests\\messages.test.ts",
+        "sha256":  "9C5619A8436E317040EE5A14D9F07E7395A7E0C8E41369B91ED816CA48227DBC"
+    },
+    {
+        "path":  "tests\\phase7.test.ts",
+        "sha256":  "FF43B45480750782AD22E0C6CBEE56A632788F54037C544F49A1880C4CDB6DAC"
+    },
+    {
+        "path":  "tests\\phase8.test.ts",
+        "sha256":  "A1CE573E5779F4B0B6BBB5F58BFFC2696A751FC41EF15DEA9B481B015F937599"
+    },
+    {
+        "path":  "tests\\phase9.test.ts",
+        "sha256":  "3AD30119CEBDC91FC1819F26798CA5D2953A0C98212D77CCC34A1C5D643AFA12"
+    },
+    {
+        "path":  "tests\\secrets.test.ts",
+        "sha256":  "4E99EF72115A901C2D0CDE5B905A9C6BAA786CEA52B082E8C80DDD00E8D5493A"
+    },
+    {
+        "path":  "tests\\security.test.ts",
+        "sha256":  "B223A155B1EC0F7F58DF8DFD2B0C5510B4A87D87875ED5ECDAC3CC9294EB42D3"
+    },
+    {
+        "path":  "tests\\siteRisk.test.ts",
+        "sha256":  "BAEE8EB71A4BB2BCBE2FF07F05EDBCA22B88B0806851552FE19169ECC2034A0A"
+    },
+    {
+        "path":  "tests\\threats.test.ts",
+        "sha256":  "A5A60DC2913E47199DF5CA95D0E36309C760DB0AABDF21143574BBE42F79BAE9"
+    },
+    {
+        "path":  "tests\\e2e\\browser.spec.ts",
+        "sha256":  "A5190173E8E749236D6100DDED4DF188A46555B2A2CD3A443150A719DAF300CB"
+    },
+    {
+        "path":  "tests\\e2e\\extension.spec.ts",
+        "sha256":  "5F9D0FF475AC4599A55A789F6A59DC64BB1074A2B72A429DC96761D28AAFC3BC"
+    },
+    {
+        "path":  "tests\\e2e\\launch-extension.ts",
+        "sha256":  "EE2067ED5485528FD0950708B6C8DB3E2172B1E20E2A79C18BECFEA1F6F6922A"
+    },
+    {
+        "path":  "tests\\e2e\\page-check.spec.ts",
+        "sha256":  "6AD954BA5818982431E23CDEBC92CBD3B6B59124B89BF4D83D91952D5E44438B"
+    },
+    {
+        "path":  "tests\\e2e\\performance.spec.ts",
+        "sha256":  "59808790747BCFBC3BD77224BA047CAC9D55AD8E62662118FA3ACACDCB833BB2"
+    },
+    {
+        "path":  "tests\\e2e\\release.spec.ts",
+        "sha256":  "9997F52FDD55A262FA3DBA35BC9447E654D8102CD60FCECB0077EF5F5FB889BF"
+    },
+    {
+        "path":  "tests\\fixtures\\browser-composers.ts",
+        "sha256":  "19AB2723EDB546E89F9185081CFBBB60C55C2804FAEA9351C01D0E3AD505CE27"
+    },
+    {
+        "path":  "tests\\fixtures\\dlp-evaluation.ts",
+        "sha256":  "100C7118E3B0A263E6500B878A710B1714248F97DEA10A253B7E96ED2B2045A0"
+    },
+    {
+        "path":  "tests\\fixtures\\phase10-evaluation.ts",
+        "sha256":  "3BE68C660BC59B2670DD752240D618DA49D7E8EE9524E141C83737B4762B6C81"
+    },
+    {
+        "path":  "tests\\fixtures\\secret-evaluation.ts",
+        "sha256":  "8291894BD4B46FA7DD81AB7D755169E5CCDCAAE0E0B7350EDA20F6B39E8F9491"
+    },
+    {
+        "path":  "tests\\fixtures\\threat-evaluation.ts",
+        "sha256":  "3210CB36463D664F4FDD49510D94092BF64068F31FFAC7CFA7A4E771E55E2FB6"
+    },
+    {
+        "path":  "backend\\.env.example",
+        "sha256":  "2BE65976F102D6884BA181831F9540AC3FACCC57E3B385997A839953DB2B0480"
+    },
+    {
+        "path":  "backend\\.python-version",
+        "sha256":  "74EAB5AE02E408EA736477C2CA20C2326782EEE280DD7878651ED0A3430884F9"
+    },
+    {
+        "path":  "backend\\main.py",
+        "sha256":  "6A03654CB2925D8491037E157ABA8B8EB073C2396D2D500FBF5CC80D10D8A3A7"
+    },
+    {
+        "path":  "backend\\README.md",
+        "sha256":  "C7257504BD36730D34D96B1AEA297205D0FF8F118CE12FBB8D46643290D107EF"
+    },
+    {
+        "path":  "backend\\requirements-dev.txt",
+        "sha256":  "84800E0112E87F5CED2C36B1421DF842952B327A7EBB1FAC7F892DA611520F3C"
+    },
+    {
+        "path":  "backend\\requirements.txt",
+        "sha256":  "D5ABDE45D1F9356EC0D7CAEE6D6A1A7047C4C223D2A86FE12CE5F25B9DCA0A1B"
+    },
+    {
+        "path":  "backend\\tests\\test_api.py",
+        "sha256":  "AD62DEFC9A0BC8BEECBA7CDB2BC0EAEB22A80129845EDC0717E8B1D5E5D3E27C"
+    },
+    {
+        "path":  "scripts\\benchmark.ts",
+        "sha256":  "9801310BC1892631A95375633EC6CDDC9D1E4B89AAFCCDAB5E9AF08A32668484"
+    },
+    {
+        "path":  "scripts\\build-browsers.mjs",
+        "sha256":  "C1C1F54DEA5AC4997031387D233835EF3B5D4F2617B17372BFB983F33AA8D874"
+    },
+    {
+        "path":  "scripts\\gitleaks.toml",
+        "sha256":  "DEECFE7B4A80D32A1BB80C46E12CE4697FB48DA46294942E70E6E5462ACF851C"
+    },
+    {
+        "path":  "scripts\\package-browsers.py",
+        "sha256":  "487C7DAE85D5631256BFA93FE96058711CA116D29D9C35EC7A8BCA34DD126CDD"
+    },
+    {
+        "path":  "scripts\\quality.ts",
+        "sha256":  "1B86AD23C1E1D56FE0553A3F7AA8A1D0C1A6E5ACDAA91AB1315B8E449BC74BA7"
+    },
+    {
+        "path":  "scripts\\secret-scan.py",
+        "sha256":  "8F658E75551560C67C783448F470719792FA3B1CA2E51F297A0C6747884D537F"
+    },
+    {
+        "path":  "scripts\\security-coverage.mjs",
+        "sha256":  "C9360836FE30CA0078409EA070AC1A0F4090B2D2929647C376B7A71C0168F5E9"
+    },
+    {
+        "path":  "scripts\\security-rules.yml",
+        "sha256":  "579A95C2B06275ECA018DBAAF5E4A29D99D1532E4A0BC1C7F0DED62DE9E67316"
+    },
+    {
+        "path":  "scripts\\sign-threat-snapshot.ts",
+        "sha256":  "F130E8D3E316B9C7F153985AD9BB262532AC345640EF2F347BD4E4A72F6149FF"
+    },
+    {
+        "path":  "scripts\\site-benchmark.ts",
+        "sha256":  "80D427E40FDDBEB93A6A120009C90CF18120315832C84AA5735AED082D135988"
+    },
+    {
+        "path":  "scripts\\site-corpus.ts",
+        "sha256":  "5915E9A75372A1003A57502379A05BC70326195430EF1AB098C94883EB372413"
+    },
+    {
+        "path":  "scripts\\synthetic-fixtures.json",
+        "sha256":  "92D0AE24DF7D9C77AF15FF71BDFA8C134A2E8E6F76DDC972A6063B33879DFED7"
+    },
+    {
+        "path":  "docs\\AI_PLATFORM_COMPATIBILITY.md",
+        "sha256":  "3C1AA1D6FAA40C49F6144112961C7B95E1E001370382C6AB22084230DDBD2D21"
+    },
+    {
+        "path":  "docs\\AUTOMATED_TEST_REPORT.md",
+        "sha256":  "C2428097852D097258A5EBFB5B129645BC9BC866F344325422DF00E7815BE135"
+    },
+    {
+        "path":  "docs\\BROWSER_COMPATIBILITY.md",
+        "sha256":  "9E426E19118B348AE48C324E9C0CF8EA19D0B9A29A6C10D154FE5F7BAEBC2F7A"
+    },
+    {
+        "path":  "docs\\BROWSER_REGRESSION_REPORT.md",
+        "sha256":  "A8CEC80B93021DFE97D593350B72CC40E7B6921A6F2E5440901ED32C6D80FF9C"
+    },
+    {
+        "path":  "docs\\BUILD_GUIDE.md",
+        "sha256":  "969FE9D7AC469F7D94096F4908F6053B3A695528251BE353F8A8A68F0B8A1855"
+    },
+    {
+        "path":  "docs\\CROSS_BROWSER_ARCHITECTURE.md",
+        "sha256":  "F452BF2E95836B36248C4C0F27C241B9E91E92394D78D31BFF090AECE8701703"
+    },
+    {
+        "path":  "docs\\CROSS_BROWSER_TEST_RESULTS.md",
+        "sha256":  "FF9706F168B302CFD0CDB0264AE46760B0C0C61783DF00F2F377C29827BA2F6A"
+    },
+    {
+        "path":  "docs\\DETECTION_ACCURACY_REPORT.md",
+        "sha256":  "3DC6FB4D9E1E15C691B9A84E9AFD113D9B6D7CA56F484E3D553580DF759275B2"
+    },
+    {
+        "path":  "docs\\DETECTION_ENGINE.md",
+        "sha256":  "64FF62B50A77CF41217C24AA38CA85E995F9B5A16340B18EA9A82E346F6A9D62"
+    },
+    {
+        "path":  "docs\\KNOWN_ISSUES.md",
+        "sha256":  "F3E41619C6FC43EFED97181F8E21B86BC5312ED09237258C4FC949A8F4A26524"
+    },
+    {
+        "path":  "docs\\PERFORMANCE_BENCHMARKS.md",
+        "sha256":  "B2E4ED0A245A5B9B1660B777C4AB3366EAB099A408F7C5A79FAF2A1CBB5D2046"
+    },
+    {
+        "path":  "docs\\PHASE_10_REPORT.md",
+        "sha256":  "9D02AADD91B1960AB28A78E553119BB231AF1673AA2B8382097CD37E7005B212"
+    },
+    {
+        "path":  "docs\\PHASE_7_REPORT.md",
+        "sha256":  "AAC1569FB111A90DAF21E1B0AD329C1C3331786528288AD3AD60876E5BC73B14"
+    },
+    {
+        "path":  "docs\\PHASE_8_REPORT.md",
+        "sha256":  "220FB401ACF3417B83DF92A54FF8D27D8D846A7339D72C96FDEBA45A2FC96F82"
+    },
+    {
+        "path":  "docs\\PHASE_9_REPORT.md",
+        "sha256":  "CD81017D7CAC03EA87ACCD6CAD992A13687C8D0F7FF8C8AD846DDFB02BDC2E45"
+    },
+    {
+        "path":  "docs\\PRIVACY_ARCHITECTURE.md",
+        "sha256":  "626220DF62C50F88F905508AE79B0BE289AA6E719A94D1ACBC1C8E010F1F638F"
+    },
+    {
+        "path":  "docs\\PRIVACY_POLICY.md",
+        "sha256":  "EFE272AF8953850BE7B9EF5C533C0A28AD65A79042B991BDA43CE88CF026E349"
+    },
+    {
+        "path":  "docs\\RELEASE_READINESS.md",
+        "sha256":  "DA31C5C4C662E5FE34D21FEFA48499DDDEAA1B0FF4CD7B56E565872714EC54DB"
+    },
+    {
+        "path":  "docs\\SECURITY_TEST_RESULTS.md",
+        "sha256":  "9BD4994B93996EDD24C7176EB05551622D74048B62D9D5E8FD7E3FA24DBE6F2F"
+    },
+    {
+        "path":  "docs\\THREAT_MODEL.md",
+        "sha256":  "346670C65A0AA3970E14FBD386865BE1F3784410D9D60BB79CD82F2689DF0523"
+    },
+    {
+        "path":  "docs\\browsers\\BRAVE.md",
+        "sha256":  "5FA0F494731929B624F6215D76AC7CE92F768F536B25E8544C7D4CC5DC05FF6F"
+    },
+    {
+        "path":  "docs\\browsers\\CHROME.md",
+        "sha256":  "8267C5FAA6A20C23AE1C2319335340966CC7DA6A8CEA13F5B020AF4ACFF2D5E8"
+    },
+    {
+        "path":  "docs\\browsers\\EDGE.md",
+        "sha256":  "CCFADDEF1AF4D5303070C5B98F9752BB63C862E8FE721B2EE1A8EE1EC458C6BA"
+    },
+    {
+        "path":  "docs\\browsers\\FIREFOX.md",
+        "sha256":  "C4F48C2406A6719AB9367DA356D8306426983A8350AA7748F7BA6080C2E52012"
+    },
+    {
+        "path":  "docs\\browsers\\OPERA.md",
+        "sha256":  "10EB414919B96D66F2559E93B4FF84CA7814294D84F5E469F4A67A764CC08052"
+    },
+    {
+        "path":  ".github\\workflows\\security.yml",
+        "sha256":  "EA12F21248D74D26A893D11ACAC23B65E90E631FCD28734EB20509393CD024FE"
+    },
+    {
+        "path":  "package.json",
+        "sha256":  "48D9F9E41AF0398DF63CEC8B69EA14E7181AFDADC615D4E4B18C7C22E45470CB"
+    },
+    {
+        "path":  "package-lock.json",
+        "sha256":  "A05E193591ED0160A08B01D50F75D9B23806E257536F1628EC9C650B2710427D"
+    },
+    {
+        "path":  "vite.config.ts",
+        "sha256":  "02538752BFD2973A4B7683821D7722F9042D59DBA5CAA3B20148FF794255B902"
+    },
+    {
+        "path":  "vite.content.config.ts",
+        "sha256":  "8E98572B84018A1EC227BB785816BE891DC6006DA656A6C267803D00C92F13FC"
+    },
+    {
+        "path":  "vitest.config.ts",
+        "sha256":  "A20786BA9CB945C54A80CF315900F5EC3006516337EF2E5BFE6D72F1338FBA78"
+    },
+    {
+        "path":  "playwright.config.ts",
+        "sha256":  "63D2E1EFD7C8BA0A35DD7558BAF603B0170D8AE87ACD1756773B7B4F09D96FF8"
+    },
+    {
+        "path":  "eslint.config.js",
+        "sha256":  "462A2768F63F705E4C11C787A09195141A0FD291C0181D96C8C573FA04C1C3AE"
+    },
+    {
+        "path":  "tsconfig.json",
+        "sha256":  "01D987500485D873C2F51E8785D052158676ED020AC3F2225814BFBDE13F50B7"
+    },
+    {
+        "path":  "index.html",
+        "sha256":  "666A58EE643B510483D40BCD651B419844626E9D8B359ADEB30E0E3ED410E497"
+    },
+    {
+        "path":  "popup.html",
+        "sha256":  "BCD84A5A4CC1F5BA536D7FE92BD4741C28EFC53809515F94AAE9DB1544391AAC"
+    },
+    {
+        "path":  "render.yaml",
+        "sha256":  "579BFD11E4B791AA82A9F7D1C7179185600A13C00F8BE513AE5674FEBD219CEF"
+    },
+    {
+        "path":  ".gitignore",
+        "sha256":  "F4AD4E9B823937739D0910E52CF18868DC87850A0E7EAB4701059514F3EF693D"
+    },
+    {
+        "path":  ".prettierignore",
+        "sha256":  "7F1F36EC4FBB8D2C841AEB8FF6603B15F96817B5B9D3556A29632800EA79E4D3"
+    },
+    {
+        "path":  ".env.example",
+        "sha256":  "D0B6B2ABC5B796F8A2C672026F87A74B9AC34489E6CF98399C4397466E7CA644"
+    }
+]

@@ -1,0 +1,10 @@
+[extend]
+useDefault = true
+[[allowlists]]
+paths = ['''(?:^|/)(?:node_modules|\.venv|\.uv-cache|\.npm-cache|\.playwright-browsers|\.phase8-tools|dist-browsers|releases|test-results(?:-[^/]+)?|pytest-cache-files-[^/]+)(?:/|$)''']
+
+[[allowlists]]
+condition = "AND"
+paths = ['scripts/synthetic-fixtures.json$']
+regexTarget = "line"
+regexes = ['^[ ]*"(tests/[^:]+):[a-z-]+:([a-f0-9]{8}-){7}[a-f0-9]{8}",?$']

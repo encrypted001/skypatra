@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "SkyPatra AI - AI Security & Data Protection Platform",
+  "short_name": "SkyPatra AI",
+  "version": "0.14.0",
+  "optional_permissions": ["declarativeNetRequest", "notifications"],
+  "minimum_chrome_version": "120",
+  "description": "Inspect AI prompts and page security indicators locally, with optional protection for selected AI websites.",
+  "permissions": ["storage", "scripting", "activeTab", "alarms"],
+  "optional_host_permissions": [
+    "https://chatgpt.com/*",
+    "https://claude.ai/*",
+    "https://gemini.google.com/*",
+    "https://chat.deepseek.com/*",
+    "https://copilot.com/*",
+    "https://www.perplexity.ai/*",
+    "https://grok.com/*",
+    "https://poe.com/*",
+    "https://m365.cloud.microsoft/*",
+    "https://*.onrender.com/*",
+    "https://*/*"
+  ],
+  "options_ui": { "page": "index.html", "open_in_tab": true },
+  "action": {
+    "default_title": "Open SkyPatra AI",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; object-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; worker-src 'self'; connect-src https://*.onrender.com; frame-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none';"
+  }
+}

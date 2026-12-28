@@ -1,0 +1,27 @@
+rules:
+  - id: dynamic-script-execution
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Avoid evaluating dynamic code in extension contexts.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: document.write(...)
+  - id: unsafe-html
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Render untrusted text with textContent or escaped JSX.
+    pattern-either:
+      - pattern: $ELEMENT.innerHTML = $DATA
+      - pattern: $ELEMENT.outerHTML = $DATA
+      - pattern: $ELEMENT.insertAdjacentHTML(...)
+      - pattern: <$TAG dangerouslySetInnerHTML={$DATA} ... />
+  - id: unsafe-backend
+    languages: [python]
+    severity: ERROR
+    message: Avoid shell invocation and dynamic code.
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: subprocess.run(..., shell=True, ...)
+      - pattern: os.system(...)

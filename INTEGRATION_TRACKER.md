@@ -1,0 +1,47 @@
+# SkyPatra AI integration queue
+
+## Final pending review
+
+**75% → 75% (33 of 44 checks).** The independent evaluation is complete but failed acceptance. Live CERT Polska connectivity passed without an installed feed. The SkyPatra-only Blueprint and local release provenance tooling passed validation. The remaining gates are external approvals, live signed delivery, a confirmed Git revision and hosted workflow, native acceptance and improved detection. AI Sentinel infrastructure is excluded.
+
+The final candidate is in `releases/final-validation-0.14.0`. Chromium, Chrome, Edge and Brave passed 6/6 each. See the [validation record](INTEGRATION_TEST_RESULTS.md) and [manual checklist](MANUAL_ACTIONS_REQUIRED.md). The earlier scoring below remains the baseline for this review.
+
+## Previous integration checkpoint
+
+28 December 2026 · Phase 14 follow-up · ₹0 additional spend
+
+The current source is an unversioned workspace. The original ZIPs are in releases. The new candidates are in releases/integration-0.14.0. See the [prior phase audit](audit/PHASE_WISE_IMPLEMENTATION_AUDIT.md) and [pending implementation tracker](PENDING_IMPLEMENTATION_TRACKER.md).
+
+| Workstream | State | Checkpoint |
+| --- | --- | --- |
+| Browser and Playwright | Verified locally | Chromium, Chrome, Edge and Brave passed 20/20 tests combined. Firefox smoke passed. Native and account checks remain open. |
+| Storage and reputation | Verified | IndexedDB snapshots, cached bulk reputation, exact-host matching, expiry and rollback. Pending-download isolation passed. |
+| FastAPI | Verified | Python 3.14.11 passed 16 backend and adapter tests. Loopback startup, CORS and signed client round trip passed. |
+| Render | Blocked | Blueprint passed schema validation. No matching service or approved repository. See [Render audit](audit/RENDER_INTEGRATION.md). |
+| Intelligence | Implemented | Three operator adapters tested using fixtures. Live rights, access, signing and approved data remain open. |
+| Security engine and ML | Verified locally | Reproducible manual review model. Popup cue and tab isolation passed on Chromium and Chrome. Independent evaluation blocked. |
+| GitHub and Actions | Blocked | Local workflow prepared. Git history and authorized GitHub connection unavailable. |
+| Security checks | Verified | Format, lint, types, npm, Python advisory, Semgrep and secret checks passed. |
+| Packaging | Verified | Five candidates generated. Hashes and byte-for-byte unpacked correspondence verified. |
+
+The controlled matrix is complete. Resume with the first available external dependency in the [manual checklist](MANUAL_ACTIONS_REQUIRED.md). Preserve earlier archives. Do not apply a Blueprint, publish a release or start Phase 15.
+
+## Integration scoring
+
+Each row has four equally weighted checks. The previous column reconstructs the pre-implementation checkpoint from the surviving audit, previous browser runs and source. The current column counts only checks supported by local or hosted evidence. A local verification does not establish live availability. The original phase percentages use separate weights.
+
+| Integration | Previous | Current | Evidence and remaining checks | Live status | Added cost |
+| --- | ---: | ---: | --- | --- | ---: |
+| Browser | 75% | 75% | MV3 installation, runtime APIs and controlled content scripts verified. Native and signed-in acceptance open. | Local | ₹0 |
+| Database | 75% | 100% | IndexedDB, Chrome storage, snapshot recovery and pending-download isolation verified. Isolation added. | Local | ₹0 |
+| FastAPI | 75% | 100% | Health and metadata, validation and CORS, rate limits, signed bulk reputation round trip. Round trip added. | Loopback | ₹0 |
+| Render | 75% | 75% | Blueprint, optional client and local recovery verified. Matching hosted service and live checks open. | Blocked | ₹0 |
+| Intelligence | 25% | 50% | Signed snapshot handling and new provider adapters verified. Rights and live delivery open. | Disabled | ₹0 |
+| Security engine | 75% | 75% | Local inspection, website scoring and blocking controls verified. Independent detection acceptance open. | Local | ₹0 |
+| ML | 25% | 75% | Prior model experiment, corrected production comparison and new manual cue verified. Field holdout open. | Local | ₹0 |
+| GitHub | 25% | 25% | Local release versioning present. Repository identity, branch protection and secret protection open. | Disconnected | ₹0 |
+| Actions | 75% | 75% | Workflow structure, local build and test gates, security scans verified. Hosted execution open. | Local workflow | ₹0 |
+| Playwright | 75% | 100% | Install and restart, offline inspection, multi-tab composer and new review and stalled-feed regressions verified. | Controlled fixtures | ₹0 |
+| Packaging | 75% | 75% | Five builds, manifest checks and ZIP checksums verified. Commit-bound provenance open. | Local | ₹0 |
+
+The integration score moved from **27/44 (61.36%) to 33/44 (75%)**. Four of eleven workstreams meet all their checks. Nine workstreams have runtime or local execution evidence. Render and GitHub still lack a verified project connection. The [manual checklist](MANUAL_ACTIONS_REQUIRED.md) covers the remaining dependencies.

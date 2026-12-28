@@ -1,0 +1,22 @@
+[
+  "tests/dlp.test.ts:jwt:1f7964b0-7a8960ce-afccccc6-5196b93c-73a0d469-27147b97-776c17d9-490e8802",
+  "tests/dlp.test.ts:jwt:e891b9ce-c5c69da4-75224356-2a73b63a-2522bb48-2d41bb23-c1622bba-c9f24bcc",
+  "tests/dlp.test.ts:private-key:a091ec73-eb5a7c0a-a44e7f7f-05dc9b68-d8e23bf6-f5662f69-c0b6838f-e7e210f1",
+  "tests/fixtures/dlp-evaluation.ts:generic-api-key:afd9e5ea-c15d57cd-eb9bfcb2-33325d30-9e7efc6a-81850d73-d47bf96d-5d31e227",
+  "tests/fixtures/phase10-evaluation.ts:private-key:b762918a-b79231a6-28927928-6466bca1-08987233-61a421b1-4163e764-a6b3d4d7",
+  "tests/fixtures/secret-evaluation.ts:generic-api-key:0597fd27-1d71f326-b9884c51-7a868be7-fbe17e1f-139efeaa-deb7c8f8-79db21b4",
+  "tests/fixtures/secret-evaluation.ts:generic-api-key:5b827c96-a051f148-f655e441-0b7b4df5-04541b10-17953bd2-b681d830-fbb65afd",
+  "tests/fixtures/secret-evaluation.ts:generic-api-key:7f6d4b02-c8b28bca-d04f4e66-89b70aa9-0718d4da-e7c90d2d-8d34e35f-24b57a1e",
+  "tests/fixtures/secret-evaluation.ts:generic-api-key:c7205398-daa84397-d7ffced7-9cb76c84-70846d41-a9b4e8f8-f64e892a-ae4fafe7",
+  "tests/fixtures/secret-evaluation.ts:generic-api-key:eade7af0-ce0aefb1-cf9de161-b898227e-bc3f83b9-14ad6a1d-3c5f39a2-f1403ed7",
+  "tests/fixtures/secret-evaluation.ts:gitlab-pat:74257eb7-d19158cf-2eb3539c-2110c52f-d9d3d525-27036cf5-5ad55953-d031fbfa",
+  "tests/fixtures/secret-evaluation.ts:stripe-access-token:3911335a-2c3574a3-03995243-40359175-92333bf3-29b0d608-0f3a9577-dacc84cc",
+  "tests/secrets.test.ts:generic-api-key:03bf6a43-a288f279-a69cda56-2d4de60f-1e4b73aa-439f7154-7f00d40b-c839faef",
+  "tests/secrets.test.ts:generic-api-key:8c7c3307-1ac827ca-f984ba3b-2ec42f82-041bf695-05bd9d9f-10e4427e-cb8b5258",
+  "tests/secrets.test.ts:generic-api-key:aee6bade-36297667-db868e9b-5017ab79-fbfeec8c-3f2a59e3-b73351a7-29d45d81",
+  "tests/secrets.test.ts:gitlab-pat:ac3690c4-39f9f502-259d2585-77bd5aba-5d5ccd58-c2ccd5d1-b53304ca-bb77e806",
+  "tests/secrets.test.ts:slack-bot-token:9a118695-38dcb552-7d36d518-9ddcb13c-e39d10e7-6f724761-cae83332-18aff5ee",
+  "tests/security.test.ts:generic-api-key:7a5314bb-afbb5041-ed0e93f2-5b7eba5a-c869f88a-390840f9-39d009fc-330040bc",
+  "tests/security.test.ts:private-key:86e89e5b-9e147522-efd26f9c-1754e597-4cc35c9a-1f818d21-9dc842e2-6a8e6c14",
+  "tests/security.test.ts:stripe-access-token:831bf0f3-e0131ffe-b30b2df1-1d0e59d4-48a323e4-bc872b45-1d337fba-23e69f2b"
+]

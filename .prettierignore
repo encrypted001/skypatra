@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-browsers
+releases
+coverage
+.npm-cache
+.venv
+.pytest_cache
+pytest-cache-files-*
+.uv-cache
+test-results
+test-results-*
+playwright-report
+package-lock.json
+.playwright-browsers
+
+.phase8-tools

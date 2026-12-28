@@ -1,0 +1,1848 @@
+{
+  "schemaVersion": 1,
+  "auditScope": "SkyPatra AI 0.14.0, Phase 1 through Phase 14; audit-only",
+  "sourceHistoryAvailable": false,
+  "sourceInputsUnchanged": 159,
+  "unchangedRetainedArchives": 5,
+  "additionalCostINR": 0,
+  "overall": {
+    "points": 172.25,
+    "weight": 208,
+    "total": 61,
+    "counts": {
+      "COMPLETE": 45,
+      "PARTIAL": 8,
+      "MISSING": 1,
+      "BROKEN": 1,
+      "UNVERIFIED": 1,
+      "BLOCKED": 5
+    },
+    "completionPercentage": 82.81,
+    "verifiedPercentage": 73.77,
+    "weightedFullyVerifiedPercentage": 75
+  },
+  "phaseResults": [
+    {
+      "phase": 1,
+      "objective": "Local-first MV3 foundation",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "PHASE_STATUS.md#phase-1-closeout-historical"
+      ],
+      "historicalGap": "Original written brief and approved dashboard image assets are unavailable. The closeout says no reference images were supplied.",
+      "points": 16,
+      "weight": 17,
+      "total": 6,
+      "counts": {
+        "COMPLETE": 5,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 1
+      },
+      "completionPercentage": 94.12,
+      "verifiedPercentage": 83.33,
+      "weightedFullyVerifiedPercentage": 94.12,
+      "status": "PARTIAL"
+    },
+    {
+      "phase": 2,
+      "objective": "Personal, financial and technical DLP",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "PHASE_2_TEST_REPORT.md",
+        "PHASE_STATUS.md#phase-2-closeout-historical"
+      ],
+      "historicalGap": "Verbatim brief and any additional original thresholds are unknown.",
+      "points": 15,
+      "weight": 15,
+      "total": 5,
+      "counts": {
+        "COMPLETE": 5,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 0
+      },
+      "completionPercentage": 100,
+      "verifiedPercentage": 100,
+      "weightedFullyVerifiedPercentage": 100,
+      "status": "COMPLETE"
+    },
+    {
+      "phase": 3,
+      "objective": "Advanced secrets, safe redaction and copy controls",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "PHASE_3_TEST_REPORT.md",
+        "PHASE_STATUS.md#phase-3-closeout-historical"
+      ],
+      "historicalGap": "Verbatim brief and original numeric acceptance targets are unknown.",
+      "points": 11,
+      "weight": 13,
+      "total": 4,
+      "counts": {
+        "COMPLETE": 3,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 1,
+        "BLOCKED": 0
+      },
+      "completionPercentage": 84.62,
+      "verifiedPercentage": 75,
+      "weightedFullyVerifiedPercentage": 84.62,
+      "status": "PARTIAL"
+    },
+    {
+      "phase": 4,
+      "objective": "Explainable local AI threat detection",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "PHASE_4_TEST_REPORT.md",
+        "PHASE_STATUS.md#phase-4"
+      ],
+      "historicalGap": "Verbatim brief and any broader language requirement are unknown.",
+      "points": 11,
+      "weight": 11,
+      "total": 3,
+      "counts": {
+        "COMPLETE": 3,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 0
+      },
+      "completionPercentage": 100,
+      "verifiedPercentage": 100,
+      "weightedFullyVerifiedPercentage": 100,
+      "status": "COMPLETE"
+    },
+    {
+      "phase": 5,
+      "objective": "Five provider composer previews and live groundwork",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "PHASE_5_TEST_REPORT.md"
+      ],
+      "historicalGap": "The roadmap summarizes controlled fixtures. The phase report and status also preserve the unfinished live gate.",
+      "points": 10,
+      "weight": 13,
+      "total": 3,
+      "counts": {
+        "COMPLETE": 2,
+        "PARTIAL": 1,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 0
+      },
+      "completionPercentage": 76.92,
+      "verifiedPercentage": 66.67,
+      "weightedFullyVerifiedPercentage": 69.23,
+      "status": "PARTIAL"
+    },
+    {
+      "phase": 6,
+      "objective": "Rebrand and extension UX",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "PHASE_6_TEST_REPORT.md"
+      ],
+      "historicalGap": "Original visual references and full UX brief are unavailable.",
+      "points": 9,
+      "weight": 9,
+      "total": 3,
+      "counts": {
+        "COMPLETE": 3,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 0
+      },
+      "completionPercentage": 100,
+      "verifiedPercentage": 100,
+      "weightedFullyVerifiedPercentage": 100,
+      "status": "COMPLETE"
+    },
+    {
+      "phase": 7,
+      "objective": "Gemini and local risk, policies, rules and recovery",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "docs/PHASE_7_REPORT.md"
+      ],
+      "historicalGap": "Current roadmap names Gemini. The surviving report accounts for the wider increments. Original precedence is unknown.",
+      "points": 10,
+      "weight": 10,
+      "total": 3,
+      "counts": {
+        "COMPLETE": 3,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 0
+      },
+      "completionPercentage": 100,
+      "verifiedPercentage": 100,
+      "weightedFullyVerifiedPercentage": 100,
+      "status": "COMPLETE"
+    },
+    {
+      "phase": 8,
+      "objective": "DeepSeek/Copilot, local file handling and Privacy Center",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "docs/PHASE_8_REPORT.md"
+      ],
+      "historicalGap": "Roadmap provider scope and the surviving privacy and signed-rule additions are reported together.",
+      "points": 13,
+      "weight": 17,
+      "total": 5,
+      "counts": {
+        "COMPLETE": 4,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 1
+      },
+      "completionPercentage": 76.47,
+      "verifiedPercentage": 80,
+      "weightedFullyVerifiedPercentage": 76.47,
+      "status": "PARTIAL"
+    },
+    {
+      "phase": 9,
+      "objective": "Cross-browser packaging, custom sites and portable settings",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "docs/PHASE_9_REPORT.md"
+      ],
+      "historicalGap": "Original platform minimums beyond those documented today are unknown.",
+      "points": 15.25,
+      "weight": 18,
+      "total": 6,
+      "counts": {
+        "COMPLETE": 4,
+        "PARTIAL": 1,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 1
+      },
+      "completionPercentage": 84.72,
+      "verifiedPercentage": 66.67,
+      "weightedFullyVerifiedPercentage": 72.22,
+      "status": "PARTIAL"
+    },
+    {
+      "phase": 10,
+      "objective": "Diagnostics, performance, coverage and artifacts",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "docs/PHASE_10_REPORT.md"
+      ],
+      "historicalGap": "Original numeric performance targets beyond the documented coverage gate are unknown.",
+      "points": 8.25,
+      "weight": 9,
+      "total": 3,
+      "counts": {
+        "COMPLETE": 2,
+        "PARTIAL": 1,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 0
+      },
+      "completionPercentage": 91.67,
+      "verifiedPercentage": 66.67,
+      "weightedFullyVerifiedPercentage": 66.67,
+      "status": "PARTIAL"
+    },
+    {
+      "phase": 11,
+      "objective": "Page inspection, disclosures and fault tolerance",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "PHASE_11_REPORT.md"
+      ],
+      "historicalGap": "Original production performance thresholds are unknown.",
+      "points": 12,
+      "weight": 12,
+      "total": 3,
+      "counts": {
+        "COMPLETE": 3,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 0
+      },
+      "completionPercentage": 100,
+      "verifiedPercentage": 100,
+      "weightedFullyVerifiedPercentage": 100,
+      "status": "COMPLETE"
+    },
+    {
+      "phase": 12,
+      "objective": "Website scoring, threat lists and classifier experiment",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "PHASE_12_REPORT.md"
+      ],
+      "historicalGap": "Documentation calls for model evaluation. A shipped model is outside the recovered experiment scope.",
+      "points": 16,
+      "weight": 16,
+      "total": 4,
+      "counts": {
+        "COMPLETE": 4,
+        "PARTIAL": 0,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 0
+      },
+      "completionPercentage": 100,
+      "verifiedPercentage": 100,
+      "weightedFullyVerifiedPercentage": 100,
+      "status": "COMPLETE"
+    },
+    {
+      "phase": 13,
+      "objective": "Signed snapshots, independent evaluation and live evidence",
+      "requirementsSources": [
+        "ROADMAP.md",
+        "PHASE_13_REPORT.md"
+      ],
+      "historicalGap": "No surviving numerical field-recall acceptance target. The independent results and the outstanding source/native gates are explicit.",
+      "points": 11.75,
+      "weight": 22,
+      "total": 5,
+      "counts": {
+        "COMPLETE": 2,
+        "PARTIAL": 2,
+        "MISSING": 0,
+        "BROKEN": 0,
+        "UNVERIFIED": 0,
+        "BLOCKED": 1
+      },
+      "completionPercentage": 53.41,
+      "verifiedPercentage": 40,
+      "weightedFullyVerifiedPercentage": 40.91,
+      "status": "PARTIAL"
+    },
+    {
+      "phase": 14,
+      "objective": "Production infrastructure, packaging and release readiness",
+      "requirementsSources": [
+        "PHASE_14_REPORT.md",
+        "PRODUCTION_READINESS_REPORT.md"
+      ],
+      "historicalGap": "Original Phase 14 brief is available in the prior user attachment. The original prohibits unapproved deployment and Store submission. Hosted and Store gates below measure readiness, not an obligation to publish in Phase 14.",
+      "points": 14,
+      "weight": 26,
+      "total": 8,
+      "counts": {
+        "COMPLETE": 2,
+        "PARTIAL": 3,
+        "MISSING": 1,
+        "BROKEN": 1,
+        "UNVERIFIED": 0,
+        "BLOCKED": 1
+      },
+      "completionPercentage": 53.85,
+      "verifiedPercentage": 25,
+      "weightedFullyVerifiedPercentage": 23.08,
+      "status": "PARTIAL"
+    }
+  ],
+  "gateSummary": {
+    "security": {
+      "points": 17,
+      "weight": 27,
+      "percentage": 62.96,
+      "gates": [
+        {
+          "name": "MV3, least-privilege baseline and restrictive CSP",
+          "weight": 4,
+          "credit": 0.75,
+          "evidence": "No default host grants. Native access and broader optional HTTPS rationale still need review."
+        },
+        {
+          "name": "Message, input, output and storage boundaries",
+          "weight": 4,
+          "credit": 1,
+          "evidence": "Strict structures and sender checks plus offline fixtures."
+        },
+        {
+          "name": "Signed intelligence trust and offline fail-safe behavior",
+          "weight": 4,
+          "credit": 0.75,
+          "evidence": "Fixture coverage exists. Live feed and state recovery edges remain unproven."
+        },
+        {
+          "name": "Dependency, directory-secret and static checks",
+          "weight": 3,
+          "credit": 0.75,
+          "evidence": "Local checks passed. History and continuous platform results are unavailable."
+        },
+        {
+          "name": "Hosted transport and rate-limiter boundaries",
+          "weight": 3,
+          "credit": 0.5,
+          "evidence": "Local controls verified. TLS and ingress behavior require approved staging."
+        },
+        {
+          "name": "Field detection assurance for public protection",
+          "weight": 5,
+          "credit": 0.25,
+          "evidence": "Sampled URL-only and multilingual evidence shows reliability limits."
+        },
+        {
+          "name": "Native consent and revocation assurance",
+          "weight": 4,
+          "credit": 0.5,
+          "evidence": "Programmatic and seeded permission cases exist. Native/OS checks are incomplete."
+        }
+      ]
+    },
+    "deployment": {
+      "points": 9.5,
+      "weight": 22,
+      "percentage": 43.18,
+      "gates": [
+        {
+          "name": "Declarative Free blueprint and runtime",
+          "weight": 3,
+          "credit": 1,
+          "evidence": "Schema, local pinned runtime and start settings checked."
+        },
+        {
+          "name": "Local health, fallback and quotas",
+          "weight": 3,
+          "credit": 1,
+          "evidence": "Loopback and fixture checks verified."
+        },
+        {
+          "name": "Candidate CI and traceable production artifacts",
+          "weight": 4,
+          "credit": 0.5,
+          "evidence": "CI defined. Archived checksums valid. Git-based promotion and reproducible build evidence absent."
+        },
+        {
+          "name": "Verified live endpoint, TLS, ingress and cold start",
+          "weight": 5,
+          "credit": 0,
+          "evidence": "Only local deployment mechanics verified."
+        },
+        {
+          "name": "Licensed signed data and operational owner",
+          "weight": 4,
+          "credit": 0,
+          "evidence": "No approved live source or signer evidence."
+        },
+        {
+          "name": "Monitoring, rollback and service recovery rehearsal",
+          "weight": 3,
+          "credit": 0.5,
+          "evidence": "Runbooks and historical archives exist. No authorized live rehearsal established."
+        }
+      ]
+    },
+    "publicRelease": {
+      "points": 9.25,
+      "weight": 27,
+      "percentage": 34.26,
+      "gates": [
+        {
+          "name": "Valid Chrome package, icon and screenshots",
+          "weight": 3,
+          "credit": 1,
+          "evidence": "Local contents and assets passed checks."
+        },
+        {
+          "name": "Native release behavior and seven-day cohort evidence",
+          "weight": 5,
+          "credit": 0,
+          "evidence": "Short fixtures and earlier controlled checks only."
+        },
+        {
+          "name": "Store listing, accurate claims and one purpose review",
+          "weight": 3,
+          "credit": 0.5,
+          "evidence": "Draft exists. Public positioning and eligibility still require approval."
+        },
+        {
+          "name": "Approved public privacy and user disclosures",
+          "weight": 4,
+          "credit": 0.25,
+          "evidence": "Repository draft exists. Public URL, consent evidence and selection review remain open."
+        },
+        {
+          "name": "Qualified feed and credible phishing claims",
+          "weight": 5,
+          "credit": 0.25,
+          "evidence": "Rules and evaluation exist. Published detection claims limited by recall and live feed."
+        },
+        {
+          "name": "Candidate provenance, CI and approved publication",
+          "weight": 4,
+          "credit": 0.25,
+          "evidence": "Local package and QA evidence exist. No connected Git run or publication approval."
+        },
+        {
+          "name": "Owner support and release procedures",
+          "weight": 3,
+          "credit": 0.5,
+          "evidence": "Installation and rollback drafts exist. Public support route unconfirmed."
+        }
+      ]
+    }
+  },
+  "phasesAudited": 14,
+  "phaseCounts": {
+    "complete": 6,
+    "partial": 8,
+    "incomplete": 0
+  },
+  "requirements": [
+    {
+      "id": "P1-01",
+      "phase": 1,
+      "name": "MV3 popup, dashboard and unpacked installation",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/public/manifest.json",
+        "extension/src/App.tsx",
+        "extension/src/popup.tsx"
+      ],
+      "evidence": "Installed in browser fixture; production archive validated",
+      "remaining": "Native toolbar proof is a separate manual check"
+    },
+    {
+      "id": "P1-02",
+      "phase": 1,
+      "name": "Manual offline inspection and redaction",
+      "weight": 5,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/inspection.worker.ts",
+        "security/index.ts"
+      ],
+      "evidence": "Vitest and offline browser redaction exercise real worker",
+      "remaining": "Supported detector scope only"
+    },
+    {
+      "id": "P1-03",
+      "phase": 1,
+      "name": "Category policy and preferences",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/policy.ts",
+        "extension/src/storage/preferences.ts"
+      ],
+      "evidence": "Policy unit tests and offline persistence",
+      "remaining": "Browser/profile reset has separate behavior"
+    },
+    {
+      "id": "P1-04",
+      "phase": 1,
+      "name": "Opt-in sanitized local audit foundation",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/storage/audit.ts",
+        "extension/src/auditModel.ts"
+      ],
+      "evidence": "Browser verifies opt-in, stored metadata and absence of test values",
+      "remaining": "Local history is bounded"
+    },
+    {
+      "id": "P1-05",
+      "phase": 1,
+      "name": "Optional metadata endpoints",
+      "weight": 2,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "backend/main.py",
+        "backend/tests/test_api.py"
+      ],
+      "evidence": "Pytest tests version, rules and health endpoints",
+      "remaining": "Local endpoint contract only"
+    },
+    {
+      "id": "P1-06",
+      "phase": 1,
+      "name": "Approved reference visual match",
+      "weight": 1,
+      "status": "BLOCKED",
+      "credit": 0,
+      "source": [
+        "DESIGN_SYSTEM.md",
+        "PHASE_STATUS.md"
+      ],
+      "evidence": "Working UI, original reference images unavailable",
+      "remaining": "Obtain references or owner-approved replacement"
+    },
+    {
+      "id": "P2-07",
+      "phase": 2,
+      "name": "Personal identity rules and contextual checks",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/rules/personal.ts",
+        "tests/dlp.test.ts"
+      ],
+      "evidence": "Independent checksum vectors and contextual fixtures exercise supported categories",
+      "remaining": "Unlabeled or unsupported IDs can be missed"
+    },
+    {
+      "id": "P2-08",
+      "phase": 2,
+      "name": "Financial and technical DLP rules",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/rules/financial.ts",
+        "security/rules/technical.ts"
+      ],
+      "evidence": "Vitest exercises masked credentials, accounts and financial identifiers",
+      "remaining": "Cannot establish authenticity or ownership"
+    },
+    {
+      "id": "P2-09",
+      "phase": 2,
+      "name": "Masked evidence, overlap and grouped results",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/redaction.ts",
+        "extension/src/InspectionPanel.tsx"
+      ],
+      "evidence": "Unit overlap cases and browser output test",
+      "remaining": "Presentation cap differs from redaction cap"
+    },
+    {
+      "id": "P2-10",
+      "phase": 2,
+      "name": "Quick Inspection and local DLP controls",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/popup.tsx",
+        "tests/e2e/extension.spec.ts"
+      ],
+      "evidence": "Offline cases use Quick Inspection and policy pages",
+      "remaining": "Native clipboard validation is tracked separately"
+    },
+    {
+      "id": "P2-11",
+      "phase": 2,
+      "name": "Synthetic DLP measurements",
+      "weight": 1,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "scripts/quality.ts",
+        "tests/fixtures/dlp-evaluation.ts"
+      ],
+      "evidence": "Synthetic corpus and benchmark runner",
+      "remaining": "Accuracy sample has limited field validity"
+    },
+    {
+      "id": "P3-12",
+      "phase": 3,
+      "name": "Versioned provider secret patterns",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/rules/providers.ts",
+        "security/secret-catalog.ts"
+      ],
+      "evidence": "Vitest positive and negative provider fixtures",
+      "remaining": "Coverage limited to documented formats"
+    },
+    {
+      "id": "P3-13",
+      "phase": 3,
+      "name": "Bounded entropy and contextual candidates",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/entropy.ts",
+        "security/rules/entropy-rule.ts"
+      ],
+      "evidence": "Vitest context and bounded input tests",
+      "remaining": "Heuristic and language-dependent"
+    },
+    {
+      "id": "P3-14",
+      "phase": 3,
+      "name": "Redaction strategies and reviewed copy behavior",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/redaction.ts",
+        "extension/src/RedactionSettings.tsx"
+      ],
+      "evidence": "Vitest strategies and browser clipboard stub checks",
+      "remaining": "Native clipboard validation remains separate"
+    },
+    {
+      "id": "P3-15",
+      "phase": 3,
+      "name": "Native clipboard and assistive-technology verification",
+      "weight": 2,
+      "status": "UNVERIFIED",
+      "credit": 0,
+      "source": [
+        "tests/e2e/extension.spec.ts:33",
+        "PHASE_3_TEST_REPORT.md"
+      ],
+      "evidence": "Clipboard is stubbed in current automated tests; keyboard fixtures are available",
+      "remaining": "Manual OS clipboard and screen-reader matrix needed"
+    },
+    {
+      "id": "P4-16",
+      "phase": 4,
+      "name": "Prompt injection, jailbreak, disclosure and tool-risk rules",
+      "weight": 5,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/threats/rules.ts",
+        "security/threats/inspect.ts"
+      ],
+      "evidence": "Vitest verifies local evidence, offsets, in-scope encoded clues and unsupported input",
+      "remaining": "The rules provide indicators and miss paraphrases"
+    },
+    {
+      "id": "P4-17",
+      "phase": 4,
+      "name": "Combined policy decisions and masked evidence",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/threats/policy.ts",
+        "security/index.ts"
+      ],
+      "evidence": "Threat tests prove that review floor and local redaction are applied",
+      "remaining": "Long or unsupported encodings are bounded"
+    },
+    {
+      "id": "P4-18",
+      "phase": 4,
+      "name": "Regression metrics for text threat rules",
+      "weight": 2,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "tests/fixtures/threat-evaluation.ts",
+        "scripts/benchmark.ts"
+      ],
+      "evidence": "Current fixture benchmark and regression results",
+      "remaining": "Benchmarks are synthetic"
+    },
+    {
+      "id": "P5-19",
+      "phase": 5,
+      "name": "Core-provider opt-in previews and permission boundaries",
+      "weight": 5,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/providers/catalog.ts",
+        "extension/src/providers/broker.ts",
+        "tests/e2e/browser.spec.ts"
+      ],
+      "evidence": "Five named providers are exercised in controlled composer fixtures alongside newer providers",
+      "remaining": "Real signed-in DOM remains separate"
+    },
+    {
+      "id": "P5-20",
+      "phase": 5,
+      "name": "Review, approved apply and local composer events",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/providers/content.ts",
+        "extension/src/providers/dialog.ts"
+      ],
+      "evidence": "Browser validates edit approval and repeat attempt behavior",
+      "remaining": "No automatic submission or live delivery proof"
+    },
+    {
+      "id": "P5-21",
+      "phase": 5,
+      "name": "Initial live composer exit evidence",
+      "weight": 4,
+      "status": "PARTIAL",
+      "credit": 0.25,
+      "source": [
+        "PHASE_5_TEST_REPORT.md:54",
+        "docs/AI_PLATFORM_COMPATIBILITY.md"
+      ],
+      "evidence": "Historical Gemini guest path demonstrated with no external send; four other live flows were blocked",
+      "remaining": "Fresh authorized account checks needed"
+    },
+    {
+      "id": "P6-22",
+      "phase": 6,
+      "name": "Skypatra branding and dashboard navigation",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/App.tsx",
+        "extension/src/styles.css"
+      ],
+      "evidence": "Offline browser traverses working security routes and shows 0.14.0",
+      "remaining": "Historical exact visual approval is unavailable"
+    },
+    {
+      "id": "P6-23",
+      "phase": 6,
+      "name": "Onboarding, popup controls and browser settings",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/Setup.tsx",
+        "extension/src/popup.tsx"
+      ],
+      "evidence": "Entry views and controls verified in fixture run",
+      "remaining": "Actual toolbar affordances need manual walkthrough"
+    },
+    {
+      "id": "P6-24",
+      "phase": 6,
+      "name": "Searchable/filterable audit dashboard",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/AuditPanel.tsx",
+        "extension/src/storage/audit.ts"
+      ],
+      "evidence": "Browser history flow verifies displayed records and user controls",
+      "remaining": "No general external reporting backend"
+    },
+    {
+      "id": "P7-25",
+      "phase": 7,
+      "name": "Gemini compose, navigation and trusted controls",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/providers/catalog.ts",
+        "tests/e2e/browser.spec.ts"
+      ],
+      "evidence": "Controlled current adapter tests and historical live guest evidence",
+      "remaining": "Current real signed-in account remains outside this verified fixture item"
+    },
+    {
+      "id": "P7-26",
+      "phase": 7,
+      "name": "Local score, protection modes and actual cancellation accounting",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/risk.ts",
+        "extension/src/providers/broker.ts",
+        "tests/phase7.test.ts"
+      ],
+      "evidence": "Vitest modes and browser composer cancellation path",
+      "remaining": "Score expresses evidence, never a guaranteed verdict"
+    },
+    {
+      "id": "P7-27",
+      "phase": 7,
+      "name": "Versioned bundled rule configuration and rollback",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/intelligence.ts",
+        "extension/src/ThreatSettings.tsx",
+        "tests/phase7.test.ts"
+      ],
+      "evidence": "Vitest validates version, rollback and recovery",
+      "remaining": "Production publisher trust is a separate external gate"
+    },
+    {
+      "id": "P8-28",
+      "phase": 8,
+      "name": "DeepSeek/Copilot fixture adapters",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/providers/catalog.ts",
+        "tests/e2e/browser.spec.ts"
+      ],
+      "evidence": "Controlled cases exercise registration, review and navigation",
+      "remaining": "Live DOM can differ"
+    },
+    {
+      "id": "P8-29",
+      "phase": 8,
+      "name": "Live DeepSeek and Copilot flows",
+      "weight": 4,
+      "status": "BLOCKED",
+      "credit": 0,
+      "source": [
+        "docs/PHASE_8_REPORT.md",
+        "docs/AI_PLATFORM_COMPATIBILITY.md"
+      ],
+      "evidence": "Prior DeepSeek access denial and Copilot authentication wall",
+      "remaining": "Authorized accounts and live test permission"
+    },
+    {
+      "id": "P8-30",
+      "phase": 8,
+      "name": "Local file handling and opt-in paste warnings",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/InspectionPanel.tsx",
+        "extension/src/providers/content.ts"
+      ],
+      "evidence": "Browser fixtures exercise supported text and PDF upload handling and paste warning path",
+      "remaining": "Read scope bounded; existing site handlers may see pasted text"
+    },
+    {
+      "id": "P8-31",
+      "phase": 8,
+      "name": "Privacy Center, explicit export and retention",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/PrivacyCenter.tsx",
+        "tests/e2e/extension.spec.ts"
+      ],
+      "evidence": "Browser verifies sanitized export, retention, reset and access controls",
+      "remaining": "Manual review of public privacy disclosures tracked separately"
+    },
+    {
+      "id": "P8-32",
+      "phase": 8,
+      "name": "Signed remote rule client",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/intelligence.ts",
+        "extension/src/backend/status.ts",
+        "tests/phase8.test.ts"
+      ],
+      "evidence": "Unit verification for trusted key, modified bundle, version and size limits",
+      "remaining": "A deployed publisher is absent from verified inputs"
+    },
+    {
+      "id": "P9-33",
+      "phase": 9,
+      "name": "Five production build and packaging targets",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "scripts/build-browsers.mjs",
+        "scripts/package-browsers.py"
+      ],
+      "evidence": "Rebuilt manifests, archive allowlist and SHA-256 checks",
+      "remaining": "Binary validity is separate from all runtime capabilities"
+    },
+    {
+      "id": "P9-34",
+      "phase": 9,
+      "name": "Additional providers in controlled fixtures",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/providers/catalog.ts",
+        "tests/e2e/browser.spec.ts"
+      ],
+      "evidence": "Perplexity, Grok, Poe and Microsoft 365 fixture evidence",
+      "remaining": "Experimental; account/tenant reachability differs"
+    },
+    {
+      "id": "P9-35",
+      "phase": 9,
+      "name": "Custom HTTPS composer protection",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/providers/custom.ts",
+        "extension/src/CustomProtection.tsx"
+      ],
+      "evidence": "Unit scope restrictions plus browser synthetic custom composer",
+      "remaining": "Grant broad pattern enables only nominated sites in intended application path"
+    },
+    {
+      "id": "P9-36",
+      "phase": 9,
+      "name": "Versioned settings import and export",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/SettingsPortability.tsx",
+        "extension/src/storage/preferences.ts"
+      ],
+      "evidence": "Vitest validates portability and browser confirms import/export",
+      "remaining": "Optional grants and publisher trust are not ported"
+    },
+    {
+      "id": "P9-37",
+      "phase": 9,
+      "name": "Cross-browser runtime and current installation guidance",
+      "weight": 3,
+      "status": "PARTIAL",
+      "credit": 0.75,
+      "source": [
+        "docs/BROWSER_COMPATIBILITY.md",
+        "docs/browsers/OPERA.md:5"
+      ],
+      "evidence": "Supported desktop results exist and instructions describe correct unpacked directories",
+      "remaining": "Opera runtime lacks a witness and archived Store paths still name 0.13.0"
+    },
+    {
+      "id": "P9-38",
+      "phase": 9,
+      "name": "Current live experimental-provider and enterprise validation",
+      "weight": 2,
+      "status": "BLOCKED",
+      "credit": 0,
+      "source": [
+        "docs/AI_PLATFORM_COMPATIBILITY.md"
+      ],
+      "evidence": "Controlled fixtures and declared experimental label only",
+      "remaining": "Requires authorized provider accounts and enterprise tenant"
+    },
+    {
+      "id": "P10-39",
+      "phase": 10,
+      "name": "Local diagnostics and sanitized export",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/Diagnostics.tsx",
+        "tests/e2e/extension.spec.ts"
+      ],
+      "evidence": "Deterministic local self-test and browser JSON download validation",
+      "remaining": "No centralized observability"
+    },
+    {
+      "id": "P10-40",
+      "phase": 10,
+      "name": "Engine, startup and memory performance work",
+      "weight": 3,
+      "status": "PARTIAL",
+      "credit": 0.75,
+      "source": [
+        "LOAD_TEST_REPORT.md",
+        "tests/e2e/performance.spec.ts"
+      ],
+      "evidence": "Optimizations and timing harness exist; isolated previous 80.26 ms p95 exceeds Phase 11 baseline",
+      "remaining": "Profile like-for-like latency and run extended stability checks"
+    },
+    {
+      "id": "P10-41",
+      "phase": 10,
+      "name": "Coverage gate and package checksums",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "scripts/security-coverage.mjs",
+        "scripts/package-browsers.py"
+      ],
+      "evidence": "Core coverage gate and independent archive hashes",
+      "remaining": "Frontend and infrastructure do not share the core engine coverage denominator"
+    },
+    {
+      "id": "P11-42",
+      "phase": 11,
+      "name": "Active-tab page inspection and bounded DOM indicators",
+      "weight": 5,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/PageCheck.tsx",
+        "extension/src/pageSignals.ts"
+      ],
+      "evidence": "Browser checks suspicious forms/URLs and removal of stale results on tab changes",
+      "remaining": "Top document and sampled indicators, not an antivirus scan"
+    },
+    {
+      "id": "P11-43",
+      "phase": 11,
+      "name": "Password disclosures and related DLP tuning",
+      "weight": 3,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/rules/technical.ts",
+        "tests/dlp.test.ts"
+      ],
+      "evidence": "Disclosure cases pass under tested context",
+      "remaining": "Unlabeled values can be missed"
+    },
+    {
+      "id": "P11-44",
+      "phase": 11,
+      "name": "Backend retries, status and offline fallback",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/backend/status.ts",
+        "extension/src/Setup.tsx",
+        "tests/phase8.test.ts"
+      ],
+      "evidence": "Mock transient fetch and malformed responses plus offline engine tests",
+      "remaining": "Hosted edge and real wake experience separate"
+    },
+    {
+      "id": "P12-45",
+      "phase": 12,
+      "name": "Explainable website reputation indicators and scoring",
+      "weight": 5,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/siteRisk.ts",
+        "extension/src/SiteDashboard.tsx"
+      ],
+      "evidence": "Score and evidence fixtures exercise reputation via current local rules/data",
+      "remaining": "No external reputation enrichment or verified clean verdict"
+    },
+    {
+      "id": "P12-46",
+      "phase": 12,
+      "name": "Local hostname intelligence, exceptions and feedback",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/siteDatabase.ts",
+        "extension/src/siteService.ts"
+      ],
+      "evidence": "Browser exercises import, trust, feedback and deletion",
+      "remaining": "Starts empty, exact hostname scope"
+    },
+    {
+      "id": "P12-47",
+      "phase": 12,
+      "name": "Opt-in blocking, pause and expiry",
+      "weight": 5,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "extension/src/siteService.ts:106",
+        "tests/e2e/page-check.spec.ts"
+      ],
+      "evidence": "Controlled DNR behavior; browser tests seed the relevant grant",
+      "remaining": "Firefox package omits optional DNR; native revoke is a separate gate"
+    },
+    {
+      "id": "P12-48",
+      "phase": 12,
+      "name": "Experimental local classifier evaluation",
+      "weight": 2,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "scripts/site-benchmark.ts",
+        "ML_EVALUATION_REPORT.md"
+      ],
+      "evidence": "Bounded logistics-vs-rules experiment; rules ship",
+      "remaining": "No deployed model, and experiment is the recovered requirement"
+    },
+    {
+      "id": "P13-49",
+      "phase": 13,
+      "name": "Signature-bound threat snapshot and withdrawal",
+      "weight": 5,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "security/intelligence.ts",
+        "extension/src/siteService.ts:152"
+      ],
+      "evidence": "Vitest and browser fixtures prove trusted recent snapshots, removal and expiry",
+      "remaining": "Live signer operational evidence separate"
+    },
+    {
+      "id": "P13-50",
+      "phase": 13,
+      "name": "Independent URL and multilingual evaluation",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "scripts/site-corpus.ts",
+        "PHASE_13_REPORT.md",
+        "tests/e2e/page-check.spec.ts"
+      ],
+      "evidence": "235795-case corpus result and controlled page fixtures disclose limitations",
+      "remaining": "Evaluation completed even though detection quality remains low"
+    },
+    {
+      "id": "P13-51",
+      "phase": 13,
+      "name": "Reliable field phishing recall across HTTPS and languages",
+      "weight": 5,
+      "status": "PARTIAL",
+      "credit": 0.25,
+      "source": [
+        "security/siteRisk.ts",
+        "extension/src/pageSignals.ts",
+        "PHASE_13_REPORT.md"
+      ],
+      "evidence": "Structural and form indicators work in fixtures; URL-only recall 0.19% overall and zero on HTTPS subset",
+      "remaining": "Agree on field targets and measure a held-out HTTPS and multilingual corpus"
+    },
+    {
+      "id": "P13-52",
+      "phase": 13,
+      "name": "Licensed active threat feed and operational freshness",
+      "weight": 5,
+      "status": "BLOCKED",
+      "credit": 0,
+      "source": [
+        "THREAT_FEED_SOURCES.md",
+        "THREAT_INTELLIGENCE_ARCHITECTURE.md"
+      ],
+      "evidence": "Sources reviewed, synthetic signed list works, no approved feed verified",
+      "remaining": "Rights, authorized signer, freshness and reliability evidence"
+    },
+    {
+      "id": "P13-53",
+      "phase": 13,
+      "name": "Native notifications, revocation and extended soak",
+      "weight": 3,
+      "status": "PARTIAL",
+      "credit": 0.5,
+      "source": [
+        "extension/src/notifications.ts",
+        "PHASE_13_REPORT.md",
+        "LOAD_TEST_REPORT.md"
+      ],
+      "evidence": "Opt-in settings and browser fixtures plus prior short soak",
+      "remaining": "OS delivery, revocation and sustained observation unverified"
+    },
+    {
+      "id": "P14-54",
+      "phase": 14,
+      "name": "Render-ready config, health and pinned runtime",
+      "weight": 4,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "render.yaml",
+        "backend/main.py",
+        "backend/.python-version"
+      ],
+      "evidence": "Schema accepted and local health/backpressure verified; pinned Python integration tests",
+      "remaining": "Configuration verification, not live deployment"
+    },
+    {
+      "id": "P14-55",
+      "phase": 14,
+      "name": "Release workflow, protected promotion and source chain",
+      "weight": 4,
+      "status": "PARTIAL",
+      "credit": 0.5,
+      "source": [
+        ".github/workflows/security.yml",
+        "RELEASE_CHECKLIST.md"
+      ],
+      "evidence": "Workflow and local checks exist, release history and CI run cannot be verified from this folder",
+      "remaining": "Need connected repo, protected branch and exact candidate CI evidence"
+    },
+    {
+      "id": "P14-56",
+      "phase": 14,
+      "name": "Operational docs, rollback and monitoring readiness",
+      "weight": 3,
+      "status": "PARTIAL",
+      "credit": 0.75,
+      "source": [
+        "DEPLOYMENT_GUIDE.md",
+        "DISASTER_RECOVERY_GUIDE.md"
+      ],
+      "evidence": "Runbooks exist and previous archive remains available",
+      "remaining": "Hosted rollback rehearsal, independent visibility and longer observation absent"
+    },
+    {
+      "id": "P14-57",
+      "phase": 14,
+      "name": "Store listing, disclosure drafts and screenshots",
+      "weight": 2,
+      "status": "COMPLETE",
+      "credit": 1,
+      "source": [
+        "CHROME_WEB_STORE_CHECKLIST.md",
+        "docs/PRIVACY_POLICY.md"
+      ],
+      "evidence": "Drafts, package icons and screenshots exist",
+      "remaining": "Creator dashboard approval and public resources are tracked separately"
+    },
+    {
+      "id": "P14-58",
+      "phase": 14,
+      "name": "Configured end-to-end and production artifact verification",
+      "weight": 5,
+      "status": "PARTIAL",
+      "credit": 0.75,
+      "source": [
+        "tests/e2e/release.spec.ts",
+        "scripts/package-browsers.py"
+      ],
+      "evidence": "Controlled offline browser tests include restart; five archives independently verified",
+      "remaining": "Current rebuild and retained archives pass integrity, but package contents differ under a relocated build. Establish clean-build provenance"
+    },
+    {
+      "id": "P14-59",
+      "phase": 14,
+      "name": "Production formatting validation",
+      "weight": 1,
+      "status": "BROKEN",
+      "credit": 0,
+      "source": [
+        "package.json",
+        "audit/evidence/format-check.log"
+      ],
+      "evidence": "Prettier exits nonzero for existing code and documentation differences",
+      "remaining": "Reconcile intended formatting standard and gate"
+    },
+    {
+      "id": "P14-60",
+      "phase": 14,
+      "name": "Live HTTPS, cold wake, metrics and rollback proof",
+      "weight": 5,
+      "status": "BLOCKED",
+      "credit": 0,
+      "source": [
+        "render.yaml",
+        "DEPLOYMENT_GUIDE.md"
+      ],
+      "evidence": "Local service and controls validated; live workspace/service binding subject to approval and evidence",
+      "remaining": "Run restricted authorized staging exit plan"
+    },
+    {
+      "id": "P14-62",
+      "phase": 14,
+      "name": "Published privacy policy and maintainer support contact",
+      "weight": 2,
+      "status": "MISSING",
+      "credit": 0,
+      "source": [
+        "docs/PRIVACY_POLICY.md",
+        "CHROME_WEB_STORE_CHECKLIST.md"
+      ],
+      "evidence": "In-project draft and installation instructions exist. No maintained public policy URL or owner-approved support contact was supplied",
+      "remaining": "Owner must approve and host the policy and support details"
+    }
+  ],
+  "tests": {
+    "attempts": 211,
+    "passed": 206,
+    "failed": 5,
+    "distinctCases": 204,
+    "distinctPassedByEnd": 203,
+    "distinctFailedByEnd": 1,
+    "skippedReportedInExecutedSuites": 0,
+    "notExecutedGroups": 10,
+    "suites": [
+      {
+        "name": "Vitest",
+        "passed": 187,
+        "failed": 0
+      },
+      {
+        "name": "Pytest",
+        "passed": 10,
+        "failed": 0
+      },
+      {
+        "name": "Chromium initial full suite",
+        "passed": 1,
+        "failed": 4
+      },
+      {
+        "name": "Chromium short-profile serial full suite",
+        "passed": 5,
+        "failed": 0
+      },
+      {
+        "name": "Chromium targeted rebuilt smoke",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "Chromium targeted retained ZIP smoke",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "Firefox supported smoke",
+        "passed": 1,
+        "failed": 0
+      },
+      {
+        "name": "Firefox legacy GeckoDriver smoke",
+        "passed": 0,
+        "failed": 1
+      }
+    ],
+    "coverage": {
+      "scope": "security/**/*.ts",
+      "files": 27,
+      "functions": {
+        "covered": 278,
+        "total": 296,
+        "percentage": 93.91891891891892
+      },
+      "nestedV8Ranges": {
+        "covered": 518,
+        "total": 687,
+        "percentage": 75.40029112081514
+      },
+      "functionGatePercentage": 85
+    },
+    "nonCaseFailures": [
+      "Prettier format check on 57 files",
+      "Initial log-wrapper paths contained colons",
+      "Coverage bootstrap needed snapshot-local Vitest link",
+      "Packaging attempted before missing target builds; corrected build and package passed"
+    ]
+  },
+  "securityIssues": {
+    "confirmedCriticalVulnerabilities": 0,
+    "confirmedHighVulnerabilities": 0,
+    "highAssuranceGaps": 3
+  },
+  "render": {
+    "authorization": "read-only workspace inventory",
+    "servicesListed": 5,
+    "knownProjectNameMatches": 0,
+    "liveEndpointVerified": false
+  },
+  "artifactEvidence": {
+    "retainedArchivesVerified": 5,
+    "rebuiltArchivesVerified": 5,
+    "contentIdenticalArchives": 0,
+    "knownChromeDifferences": [
+      "Tailwind stylesheet output",
+      "embedded Limited Use paragraph",
+      "dependent hashed asset references"
+    ]
+  },
+  "independentUrlCorpus": {
+    "dataset": "PhiUSIIL Phishing URL",
+    "rows": 235795,
+    "tp": 188,
+    "fn": 100757,
+    "fp": 0,
+    "tn": 134850,
+    "httpsPhishing": 49196,
+    "httpsTruePositive": 0
+  },
+  "decisions": [
+    {
+      "stage": "Local development",
+      "status": "GO",
+      "reason": "The source builds, type-checks and lints. Unit, backend and package checks pass. The known formatter failure and timing variability are tracked."
+    },
+    {
+      "stage": "Private alpha testing",
+      "status": "GO (restricted)",
+      "reason": "Supervised offline synthetic testing only, using the verified retained or rebuilt smoke paths in disposable profiles. No live feeds, real account prompts, broad protective claims or external distribution."
+    },
+    {
+      "stage": "Seven-day beta testing",
+      "status": "NO-GO",
+      "reason": "No seven-day evidence, incomplete native consent/OS/browser matrix, no source-bound promotion evidence and inadequate field-phishing assurance."
+    },
+    {
+      "stage": "Production backend deployment",
+      "status": "NO-GO",
+      "reason": "Valid local Blueprint, but no identifiable SkyPatra service in the authorized inventory and no approved endpoint, TLS, cold-start, live signer or rollback proof."
+    },
+    {
+      "stage": "Chrome Web Store submission",
+      "status": "NO-GO",
+      "reason": "Current source and retained package have different embedded policy text. Public policy and support inputs, native consent validation, accurate disclosures and owner approval remain open."
+    },
+    {
+      "stage": "Public launch",
+      "status": "NO-GO",
+      "reason": "High protection-assurance and release blockers remain. Public phishing claims must be limited to what the current evidence supports."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "P0-01",
+      "priority": "P0",
+      "phase": "12–13",
+      "title": "Establish detection acceptance and bounded wording",
+      "reason": "The held-out HTTPS subset produced zero URL warnings. Public phishing protection needs a defensible evidence threshold.",
+      "files": [
+        "security/siteRisk.ts",
+        "extension/src/pageSignals.ts",
+        "scripts/site-corpus.ts",
+        "THREAT_FEED_SOURCES.md"
+      ],
+      "dependencies": "Owner risk acceptance, frozen licensed labeled sets",
+      "execution": "Mixed",
+      "effortEngineerDays": {
+        "min": 3,
+        "max": 6
+      },
+      "outcome": "Produce repeatable recall, precision and false-positive figures for separate URL, page and feed paths. Set acceptance targets before tuning and qualify claims to the passed scope.",
+      "tests": "Offline frozen HTTPS/multilingual corpus, fixture regression, host false-positive corpus"
+    },
+    {
+      "id": "P0-02",
+      "priority": "P0",
+      "phase": "12–14",
+      "title": "Approve a legally redistributable feed and signer",
+      "reason": "The default list is empty and live provenance and reliability remain unverified.",
+      "files": [
+        "THREAT_FEED_SOURCES.md",
+        "THREAT_INTELLIGENCE_ARCHITECTURE.md",
+        "security/intelligence.ts",
+        "extension/src/siteService.ts"
+      ],
+      "dependencies": "Rights owner, reviewed source, verified signer and approved test origin",
+      "execution": "Manual dependency, automated validation",
+      "effortEngineerDays": {
+        "min": 2,
+        "max": 4
+      },
+      "outcome": "Record use rights, origin and signer ownership. Demonstrate fresh signed data, rotation, withdrawal, clear empty state and safe rejection of malformed data.",
+      "tests": "Controlled signing tests, staging import/expiry/rotation and freshness checks"
+    },
+    {
+      "id": "P0-03",
+      "priority": "P0",
+      "phase": "5, 8–9, 13–14",
+      "title": "Run native desktop and authorized live provider acceptance",
+      "reason": "Fixture-only grants and composer markup cannot certify native permission prompts or signed-in layouts.",
+      "files": [
+        "tests/e2e/browser.spec.ts",
+        "tests/e2e/page-check.spec.ts",
+        "docs/AI_PLATFORM_COMPATIBILITY.md",
+        "BETA_TEST_PLAN.md"
+      ],
+      "dependencies": "Consent to access test accounts and tenant, desktop OS/browser matrix",
+      "execution": "Manual with automation",
+      "effortEngineerDays": {
+        "min": 3,
+        "max": 5
+      },
+      "outcome": "Document native permission/revocation, clipboard, notifications, keyboard and screen-reader behavior. Validate advertised providers with authorized inert data and qualify unsupported configurations.",
+      "tests": "Chrome, Edge, Brave native matrix, Chrome 120 baseline and accessible scripted smoke"
+    },
+    {
+      "id": "P0-04",
+      "priority": "P0",
+      "phase": "14",
+      "title": "Recover source provenance and make candidate promotion reproducible",
+      "reason": "Verified retained and rebuilt ZIPs contain differences. No source commit and no connected CI witness are available.",
+      "files": [
+        ".github/workflows/security.yml",
+        "vite.config.ts",
+        "extension/src/styles.css",
+        "scripts/package-browsers.py",
+        "RELEASE_CHECKLIST.md"
+      ],
+      "dependencies": "Approved project Git checkout and private CI permissions",
+      "execution": "Mixed",
+      "effortEngineerDays": {
+        "min": 2,
+        "max": 4
+      },
+      "outcome": "Bind one candidate SHA to reviewed source. Pin production build inputs and prove reproducibility or record intentional reproducible exceptions. Capture passed protected CI and history scan before promotion.",
+      "tests": "Two clean builds in separate directories, member hash comparison, CI policy and history checks"
+    },
+    {
+      "id": "P0-05",
+      "priority": "P0",
+      "phase": "14",
+      "title": "Approve and publish release disclosures and support materials",
+      "reason": "Store submission requires public disclosure inputs and accurate scoped claims.",
+      "files": [
+        "CHROME_WEB_STORE_CHECKLIST.md",
+        "docs/PRIVACY_POLICY.md",
+        "PERMISSIONS.md"
+      ],
+      "dependencies": "Owner identity and public URLs, P0-01 claim evidence, P0-03 native consent evidence",
+      "execution": "Manual",
+      "effortEngineerDays": {
+        "min": 1,
+        "max": 2
+      },
+      "outcome": "Provide approved reachable privacy and support URLs, reviewed single-purpose language, disclosure selections and reviewer instructions.",
+      "tests": "Manual Store draft review and public URL verification without submission"
+    },
+    {
+      "id": "P0-06",
+      "priority": "P0",
+      "phase": "11, 14",
+      "title": "Obtain approved hosted readiness evidence",
+      "reason": "No project service was identified in the authorized Render inventory. Free is subject to cold starts and ingress constraints.",
+      "files": [
+        "render.yaml",
+        "backend/main.py",
+        "DEPLOYMENT_GUIDE.md",
+        "DISASTER_RECOVERY_GUIDE.md"
+      ],
+      "dependencies": "Explicit staging/service authorization, selected target, P0-02 if testing live feed",
+      "execution": "Mixed",
+      "effortEngineerDays": {
+        "min": 2,
+        "max": 4
+      },
+      "outcome": "Verify TLS, origin policy, ingress rate and cold-start recovery, health, monitoring and rollback on approved staging. Document resource limits before production decisions.",
+      "tests": "Authorized metadata-only smoke, cold-to-warm timing, rollback exercise and offline fallback"
+    },
+    {
+      "id": "P0-07",
+      "priority": "P0",
+      "phase": "14",
+      "title": "Complete a seven-day controlled cohort",
+      "reason": "Current evidence is bounded local runs. A seven-day beta stage needs native controls and declared acceptance gates.",
+      "files": [
+        "BETA_TEST_PLAN.md",
+        "PRODUCTION_READINESS_REPORT.md",
+        "tests/e2e/release.spec.ts"
+      ],
+      "dependencies": "P0-01, P0-03 and P0-04 as applicable, cohort owner and consent",
+      "execution": "Manual with automated checks",
+      "effortEngineerDays": {
+        "min": 1,
+        "max": 2
+      },
+      "outcome": "Run seven calendar days on approved builds and record crashes, unexpected grants, false warnings, expired lists and exit reasons. Close or explicitly scope each release blocker before promotion.",
+      "tests": "Daily offline/restart and consent checks, sanitized incident log and cohort signoff"
+    },
+    {
+      "id": "P1-01",
+      "priority": "P1",
+      "phase": "1, 6, 9, 14",
+      "title": "Diagnose intermittent audit history availability",
+      "reason": "The first Chromium matrix observed Audit history is unavailable, a composer status assertion failure, and page-check and performance case timeouts. Preserve isolation of local audit writes, capture timing and distinguish host or profile limits from product regressions.",
+      "files": [
+        "extension/src/useAuditHistory.ts",
+        "extension/src/storage/audit.ts",
+        "tests/e2e/extension.spec.ts"
+      ],
+      "dependencies": "Retained and rebuilt package traces, disposable short and long Windows profiles",
+      "execution": "Automatic",
+      "effortEngineerDays": {
+        "min": 1,
+        "max": 3
+      },
+      "outcome": "Produce a reliable startup history outcome in fresh and restarted profiles, especially when audit is off. If environmental, document the reproduction boundary.",
+      "tests": "Repeat smoke across retained/rebuilt packages and profile paths, audit opt-in and persistence regression"
+    },
+    {
+      "id": "P1-02",
+      "priority": "P1",
+      "phase": "12–13",
+      "title": "Harden timing and recovery of dynamic rules",
+      "reason": "The browser can suspend state processing while persisted rules remain active.",
+      "files": [
+        "extension/src/siteService.ts",
+        "extension/src/siteDatabase.ts",
+        "tests/e2e/page-check.spec.ts"
+      ],
+      "dependencies": "Chromium and Firefox fixture builds",
+      "execution": "Automatic",
+      "effortEngineerDays": {
+        "min": 2,
+        "max": 4
+      },
+      "outcome": "Verify expiration, disable, revoke and restart reconcile effective rules and UI even after an interrupted update.",
+      "tests": "Restart, clock change, revoke, transaction failure and expiry regression"
+    },
+    {
+      "id": "P1-03",
+      "priority": "P1",
+      "phase": "9–10, 14",
+      "title": "Make validation tooling green and explicit",
+      "reason": "Formatting failed across the inspected scope. Legacy GeckoDriver navigation failed while supported Firefox smoke passed.",
+      "files": [
+        "package.json",
+        ".prettierignore",
+        "tests/firefox_smoke.py",
+        "tests/firefox-smoke.mjs"
+      ],
+      "dependencies": "Agreed formatting scope and supported Firefox harness choice",
+      "execution": "Automatic",
+      "effortEngineerDays": {
+        "min": 1,
+        "max": 2
+      },
+      "outcome": "Explain or remove false workflow expectations with owner approval, repair the agreed validations and ensure supported checks pass cleanly.",
+      "tests": "Formatter, Firefox smoke selectors and CI command smoke"
+    },
+    {
+      "id": "P2-01",
+      "priority": "P2",
+      "phase": "9, 14",
+      "title": "Refresh compatibility guidance and verify Opera",
+      "reason": "Current Opera support documents point at the previous package and no usable Opera runtime was available.",
+      "files": [
+        "docs/browsers/OPERA.md",
+        "docs/BROWSER_COMPATIBILITY.md",
+        "docs/BUILD_GUIDE.md"
+      ],
+      "dependencies": "Supported Opera binary in a disposable environment",
+      "execution": "Mixed",
+      "effortEngineerDays": {
+        "min": 1,
+        "max": 2
+      },
+      "outcome": "Align archive/version guidance and publish scope backed by verified retained candidate behavior.",
+      "tests": "Opera installation, popup, dashboard, offline restart and scope check"
+    },
+    {
+      "id": "P2-02",
+      "priority": "P2",
+      "phase": "10–11",
+      "title": "Profile startup and maximum-length inspection cost",
+      "reason": "Prior isolated results and fresh diagnostics show variable timings above the old Phase 11 baseline.",
+      "files": [
+        "scripts/benchmark.ts",
+        "tests/e2e/performance.spec.ts",
+        "LOAD_TEST_REPORT.md"
+      ],
+      "dependencies": "Controlled machine load and matched build configurations",
+      "execution": "Automatic",
+      "effortEngineerDays": {
+        "min": 2,
+        "max": 4
+      },
+      "outcome": "Capture matching samples, identify cost centers and agree realistic latency and memory budgets.",
+      "tests": "Repeated benchmarks and matched cold popup/idle comparisons"
+    },
+    {
+      "id": "P2-03",
+      "priority": "P2",
+      "phase": "1, 6",
+      "title": "Resolve missing original visual acceptance inputs",
+      "reason": "The original approved dashboard reference files are unavailable.",
+      "files": [
+        "DESIGN_SYSTEM.md",
+        "PHASE_STATUS.md",
+        "extension/src/App.tsx"
+      ],
+      "dependencies": "Owner reference images or approval of current visual baseline",
+      "execution": "Manual with optional automation",
+      "effortEngineerDays": {
+        "min": 1,
+        "max": 2
+      },
+      "outcome": "Establish a reviewable reference and check critical navigation and accessibility surfaces.",
+      "tests": "Owner visual review and screenshot regression checks"
+    },
+    {
+      "id": "P3-01",
+      "priority": "P3",
+      "phase": "Post-14 optional",
+      "title": "Evaluate deployable local ML, Gateway and Agent Access",
+      "reason": "The current roadmap deliberately defers these capabilities and there is no Phase 1–14 implementation obligation.",
+      "files": [
+        "ROADMAP.md",
+        "extension/src/inference/contracts.ts",
+        "extension/src/App.tsx"
+      ],
+      "dependencies": "Separate product decision, data/permission review and final scope",
+      "execution": "Manual decision, then automation",
+      "effortEngineerDays": null,
+      "outcome": "Produce an approved scope before implementation. Estimate after acceptance criteria are defined.",
+      "tests": "Prototype evaluation and privacy/permission review, if separately approved"
+    }
+  ],
+  "remainingEffortEngineerDays": {
+    "min": 22,
+    "max": 44,
+    "scopedTasks": 13,
+    "optionalUnestimatedTasks": 1,
+    "excludesExternalWaitAndBetaDays": true
+  },
+  "nextTask": "P0-01",
+  "integrationReview": {
+    "date": "2026-12-28",
+    "scope": "SkyPatra AI 0.14.0 final pending integration checks",
+    "historicalPhaseScoresPreserved": true,
+    "checksPerIntegration": 4,
+    "previousChecksPassed": 33,
+    "checksPassed": 33,
+    "totalChecks": 44,
+    "previousCompletionPercentage": 75,
+    "completionPercentage": 75,
+    "completedIntegrations": 4,
+    "integrationsWithLocalExecutionEvidence": 9,
+    "integrations": {
+      "browser": {"previous": 75, "current": 75, "pending": "Native prompts and authorized accounts"},
+      "database": {"previous": 100, "current": 100, "status": "Verified locally"},
+      "fastapi": {"previous": 100, "current": 100, "status": "Verified locally"},
+      "render": {"previous": 75, "current": 75, "pending": "Approved dedicated SkyPatra service"},
+      "threatIntelligence": {"previous": 50, "current": 50, "pending": "Provider rights and signed live delivery"},
+      "securityEngine": {"previous": 75, "current": 75, "pending": "Independent acceptance thresholds failed"},
+      "ml": {"previous": 75, "current": 75, "pending": "Independent acceptance thresholds failed"},
+      "github": {"previous": 25, "current": 25, "pending": "Authorized repository and protections"},
+      "githubActions": {"previous": 75, "current": 75, "pending": "Hosted execution on approved commit"},
+      "playwright": {"previous": 100, "current": 100, "status": "Controlled fixtures verified"},
+      "packaging": {"previous": 75, "current": 75, "pending": "Commit and workflow provenance"}
+    },
+    "tests": {"unitPassed": 193, "backendPassed": 18, "securityFunctionsCovered": 286, "securityFunctionsTotal": 306,
+      "browserMatrix": {"chromium": 6, "chrome": 6, "edge": 6, "brave": 6}, "firefoxSmoke": "passed"},
+    "independentEvaluation": {
+      "phishDataset": {"rows": 20000, "phishing": 10000, "warningHits": 40, "modelHits": 64, "warningFalsePositives": 1, "modelFalsePositives": 1},
+      "phiUSIIL": {"rows": 235795, "phishing": 100945, "warningHits": 188, "modelHits": 279, "warningFalsePositives": 0, "modelFalsePositives": 11},
+      "acceptance": "failed"
+    },
+    "certPolska": {"httpsStatus": 200, "uniqueDomains": 129539, "installed": false},
+    "release": {"version": "0.14.0", "manifest": "releases/final-validation-0.14.0/ARTIFACT_MANIFEST.json", "commit": null, "hostedRun": null, "published": false},
+    "render": {"proposedService": "skypatra-ai-metadata", "plan": "free", "deployed": false, "aiSentinelExcluded": true},
+    "additionalCostINR": 0,
+    "privateBeta": "NO-GO",
+    "phase15Started": false
+  }
+}

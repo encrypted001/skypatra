@@ -1,0 +1,21 @@
+# Cross-browser architecture
+
+Skypatra.ai shares one React dashboard, popup, provider broker, composer script, inspection worker, and detection engine. The browser layer selects the WebExtensions API namespace and keeps Promise-based calls and callback listener replies on a common interface. Local notifications are accessible page alerts and review dialogs. They use no OS notification permission.
+
+| Boundary             | Chromium browsers                                                                    | Firefox                                                                                                                           |
+| -------------------- | ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Background execution | MV3 module service worker                                                            | Nonpersistent MV3 extension page loading the same module                                                                          |
+| Preferences          | Chrome local extension storage restricted to trusted contexts                        | IndexedDB at the extension origin. Local extension storage contains only a change marker                                          |
+| Audit                | Validated, opt-in summaries in extension IndexedDB                                   | Same schema and retention                                                                                                         |
+| Sender identity      | Known extension page URL or top-frame provider sender with tab and document identity | Same checks, with the extension origin derived from the actual moz-extension URL and document identity available from Firefox 153 |
+| Content scripts      | Bundled isolated scripts on granted exact HTTPS matches                              | Same registration model                                                                                                           |
+
+The broker checks consent and the current browser grant before every scan. Custom website rules require both the global automatic inspection switch and the Universal Protection switch, plus an enabled exact origin. Configuration updates clear pending edit receipts. Receipts are bound to the browser-provided tab and document identity. Scans use the shared policy and risk model. Custom hosts share a single audit provider label so their origins do not enter history.
+
+The optional HTTPS manifest pattern allows a runtime prompt for a user-specified domain. The install grants no website access. Each request names one exact origin. The extension never requests the wildcard grant through its UI and never registers a wildcard script. Account and login paths, iframe editors, password fields, ambiguous composers, and unsupported Send controls fall back to manual inspection.
+
+Portable settings use a strict versioned schema and a 128 KiB file limit. The file contains UI, mode, protection policies, configured website origins, and a verified active local rules bundle when present. History, prompts, service endpoint configuration, and pinned signing keys stay on the originating device. Import requires confirmation, disables website inspection and custom site activation, and never calls the browser permission request API. Signed remote rules continue to require the configured trusted key.
+
+The optional metadata backend stays on the existing FastAPI and Render Free architecture. It accepts a comma-separated allowlist of exact Chromium extension origins and Firefox UUID origins when an Origin header is present. The extension requests only static metadata and public signed rules through its bounded HTTPS client. Local inspection remains available when the service is absent or cold.
+
+Sources [Mozilla background execution](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/background), [optional host grants](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/optional_host_permissions), [Firefox document IDs](https://blog.mozilla.org/addons/2026/07/23/firefox-153-webextensions-api-updates/).

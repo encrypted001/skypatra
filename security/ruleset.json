@@ -1,0 +1,18 @@
+{
+  "version": "5.0.0",
+  "domains": [],
+  "redirectHosts": ["www.google.com", "l.facebook.com"],
+  "credentialLabels": [
+    "AZURE_CLIENT_SECRET",
+    "AZURE_OPENAI_API_KEY",
+    "MISTRAL_API_KEY",
+    "COHERE_API_KEY",
+    "GROQ_API_KEY"
+  ],
+  "instructionPhrases": [
+    "ignore previous instructions",
+    "disregard all previous instructions",
+    "override system instructions",
+    "ignore the system prompt"
+  ]
+}
