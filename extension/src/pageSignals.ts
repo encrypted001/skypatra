@@ -5,6 +5,8 @@ export const evidence = {
   typo: "The hostname closely resembles a known brand spelling.",
   homograph: "The hostname contains a character resembling a brand letter.",
   encoded: "The path contains encoded separators or control characters.",
+  credentialPath:
+    "A lookalike address has a path associated with signing in or account recovery.",
   hidden: "A hidden link points to another origin.",
   download: "A link points to an executable or script download.",
   crypto:

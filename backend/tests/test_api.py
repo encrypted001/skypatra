@@ -1,6 +1,8 @@
 import asyncio
+from hashlib import sha256
 from pathlib import Path
 import re
+import time
 
 from httpx import ASGITransport, AsyncClient
 import pytest
@@ -110,17 +112,26 @@ def test_operator_list_is_fixed_and_bounded(monkeypatch, tmp_path):
     for raw in (b"{}", b"x" * 65537, b"[]"):
         artifact.write_bytes(raw)
         assert asyncio.run(request("GET", endpoint)).status_code == 404
-    payload = {"version": 1, "updated": 1, "expires": 2,
+    now = int(time.time() * 1000)
+    monkeypatch.setattr(service.time, "time", lambda: now / 1000)
+    payload = {"version": 1, "updated": now - 1, "expires": now + 1000,
                "entries": [{"host": "fixture.example", "category": "scam"}]}
     raw = json.dumps(payload).encode()
     artifact.write_bytes(raw)
     assert asyncio.run(request("GET", endpoint)).status_code == 404
-    envelope = {"data": json.dumps(payload), "digest": "0" * 64, "signature": "0" * 128}
+    data = json.dumps(payload)
+    envelope = {"data": data, "digest": sha256(data.encode()).hexdigest(), "signature": "0" * 128}
     raw = json.dumps(envelope).encode()
     artifact.write_bytes(raw)
     reply = asyncio.run(request("GET", endpoint))
     assert asyncio.run(request("GET", "/api/v1/reputation")).content == raw
     assert asyncio.run(request("GET", "/api/v1/reputation?host=fixture.example")).status_code == 400
+    # A cached valid file becomes unavailable at its signed expiry.
+    monkeypatch.setattr(service.time, "time", lambda: (now + 1000) / 1000)
+    assert asyncio.run(request("GET", endpoint)).status_code == 404
+    monkeypatch.setattr(service.time, "time", lambda: now / 1000)
+    artifact.write_text(json.dumps({**envelope, "digest": "f" * 64}), encoding="utf-8")
+    assert asyncio.run(request("GET", endpoint)).status_code == 404
     artifact.write_bytes(b"{}")
     assert asyncio.run(request("GET", "/api/v1/reputation")).status_code == 404
     assert reply.json() == envelope
@@ -138,7 +149,7 @@ def test_optional_signed_rules_only_serve_bounded_envelopes(monkeypatch, tmp_pat
     data = b"x" * 65537
     artifact.write_bytes(data)
     assert asyncio.run(request("GET", endpoint)).status_code == 404
-    envelope = {"data": "{}", "digest": "0" * 64, "signature": "0" * 128}
+    envelope = {"data": "{}", "digest": sha256(b"{}").hexdigest(), "signature": "0" * 128}
     data = json.dumps(envelope).encode()
     artifact.write_bytes(data)
     assert asyncio.run(request("GET", endpoint)).json() == envelope

@@ -12,6 +12,8 @@ pytest-cache-files-*/
 .env
 .env.*
 !.env.example
+backend/threats.signed.json
+backend/rules.signed.json
 test-results/
 test-results-*/
 playwright-report/

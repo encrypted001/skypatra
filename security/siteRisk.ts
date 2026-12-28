@@ -15,6 +15,7 @@ export const weights = {
   typo: 32,
   homograph: 38,
   encoded: 12,
+  credentialPath: 12,
   hidden: 8,
   download: 24,
   crypto: 33,
@@ -30,9 +31,13 @@ export const hostname = z
     /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])$/u,
   );
 export function normalizeHost(value: string) {
-  const raw = value.trim().replace(/\.$/u, "");
+  const raw = value.trim();
   if (!raw || /[\s:/\\?#@%]/u.test(raw)) throw Error("Expected a hostname");
-  return hostname.parse(new URL("https://" + raw).hostname);
+  return hostname.parse(canonicalHostname(new URL("https://" + raw)));
+}
+
+export function canonicalHostname(url: URL) {
+  return url.hostname.replace(/\.$/u, "");
 }
 
 const brands = {
@@ -45,8 +50,9 @@ const brands = {
   coinbase: ["coinbase.com"],
 };
 
-const confusables = new Set<string>();
+const confusables = new Map<string, Set<string>>();
 for (const brand of Object.keys(brands)) {
+  const variants = new Set<string>();
   const substitutions: Record<string, string> = {
     a: "а",
     e: "е",
@@ -62,10 +68,36 @@ for (const brand of Object.keys(brands)) {
     if (!substitutions[letter]) continue;
     const variant =
       brand.slice(0, index) + substitutions[letter] + brand.slice(index + 1);
-    confusables.add(
+    variants.add(
       new URL("https://" + variant + ".example").hostname.split(".")[0]!,
     );
   }
+  confusables.set(brand, variants);
+}
+
+const knownTwoLabelSuffixes = new Set(
+  Object.values(brands)
+    .flat()
+    .map((domain) => domain.split("."))
+    .filter((labels) => labels.length === 3)
+    .map((labels) => labels.slice(1).join(".")),
+);
+
+function onBrandDomain(host: string, domains: readonly string[]) {
+  return domains.some(
+    (domain) =>
+      host === domain ||
+      (domain !== "github.io" && host.endsWith("." + domain)),
+  );
+}
+
+function addressText(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/%([a-f0-9]{2})/gu, (encoded, hex: string) => {
+      const decoded = String.fromCharCode(Number.parseInt(hex, 16));
+      return /[a-z0-9._-]/u.test(decoded) ? decoded : encoded;
+    });
 }
 
 function oneEdit(label: string, brand: string) {
@@ -88,7 +120,7 @@ function oneEdit(label: string, brand: string) {
 
 export function urlSignals(url: URL): Signal[] {
   const signals: Signal[] = [];
-  const host = url.hostname.replace(/\.$/u, "");
+  const host = canonicalHostname(url);
   const labels = host.split(".");
   if (url.protocol === "http:") signals.push("insecure");
   if (
@@ -99,32 +131,49 @@ export function urlSignals(url: URL): Signal[] {
     signals.push("disguised");
   if (/^\d+\.\d+\.\d+\.\d+$|^\[/u.test(host) || labels.length > 5)
     signals.push("unusual");
-  if (/%(?:25(?:2f|3a|40)|2f|5c|00|0[ad])/iu.test(url.pathname.slice(0, 2048)))
+  const path = url.pathname.slice(0, 2048);
+  if (/%(?:25(?:2f|3a|40)|2f|5c|00|0[ad])/iu.test(path))
     signals.push("encoded");
+  const names = labels.slice(
+    0,
+    knownTwoLabelSuffixes.has(labels.slice(-2).join(".")) ? -2 : -1,
+  );
+  const candidate = names.at(-1);
+  const claimedHost = addressText(url.username.slice(0, 254)).replace(
+    /\.$/u,
+    "",
+  );
+  let impersonation: "brand" | "typo" | "homograph" | undefined;
   for (const [brand, domains] of Object.entries(brands)) {
-    if (
-      domains.some((domain) => host === domain || host.endsWith("." + domain))
-    )
-      continue;
-    const names = labels.slice(0, -1);
-    if (names.some((label) => label.split("-").includes(brand))) {
-      signals.push("brand");
+    if (onBrandDomain(host, domains)) continue;
+    const variants = confusables.get(brand);
+    if (names.some((label) => variants?.has(label))) {
+      impersonation = "homograph";
       break;
     }
-    if (names.some((label) => confusables.has(label))) {
-      signals.push("homograph");
-      break;
-    }
-    const candidate = names.at(-1);
     if (
+      onBrandDomain(claimedHost, domains) ||
+      names.some((label) => label.split("-").includes(brand))
+    ) {
+      impersonation = "brand";
+    } else if (
+      !impersonation &&
       candidate &&
       !candidate.startsWith("xn--") &&
       (oneEdit(candidate, brand) ||
         candidate.replaceAll("0", "o").replaceAll("1", "l") === brand)
     ) {
-      signals.push("typo");
-      break;
+      impersonation = "typo";
     }
+  }
+  if (impersonation) {
+    signals.push(impersonation);
+    if (
+      /(?:^|\/)(?:log[-_]?in|sign[-_]?in|verify[-_]account|reset[-_]password)(?:\.(?:html?|php|aspx?))?(?:\/|$)/u.test(
+        addressText(path),
+      )
+    )
+      signals.push("credentialPath");
   }
   return signals;
 }
@@ -160,7 +209,14 @@ export function scoreSite(input: Signal[], trusted = false) {
     key,
     points:
       trusted &&
-      ["brand", "typo", "homograph", "unusual", "disguised"].includes(key)
+      [
+        "brand",
+        "typo",
+        "homograph",
+        "unusual",
+        "disguised",
+        "credentialPath",
+      ].includes(key)
         ? 0
         : weights[key],
   }));

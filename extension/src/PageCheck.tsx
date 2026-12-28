@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { evidence, inspectPage, type PageReport } from "./pageSignals";
 import { webext } from "./webext";
 import {
+  canonicalHostname,
   scoreSite,
   shouldWarnSite,
   suggestUrlReview,
@@ -95,7 +96,7 @@ export function PageCheck() {
       const state = await siteCommand({ type: "site.status" });
       if (current !== revision.current) return;
       const url = new URL(tab.url!);
-      const host = url.hostname.replace(/\.$/u, "");
+      const host = canonicalHostname(url);
       const match = activeEntries(state).get(host);
       const signals = [...result.signals, ...urlSignals(url)];
       if (match) signals.push("listed");

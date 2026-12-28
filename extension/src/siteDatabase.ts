@@ -32,7 +32,7 @@ const signal = z.enum(Object.keys(weights) as [Signal, ...Signal[]]);
 const event = z.strictObject({
   time: timestamp,
   score: z.number().int().min(0).max(100),
-  signals: z.array(signal).max(18),
+  signals: z.array(signal).max(Object.keys(weights).length),
   feedback: z.boolean(),
 });
 export const database = z.strictObject({

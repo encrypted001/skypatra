@@ -14,6 +14,12 @@ const newGroup = () => ({
   combined: counts(),
 });
 const groups = { all: newGroup(), httpsOnly: newGroup(), httpOnly: newGroup() };
+const httpsPhishingDiagnostics = {
+  noSignals: 0,
+  singleSignal: 0,
+  multipleBelowThreshold: 0,
+  warning: 0,
+};
 const positive = process.argv.includes("--phishing-label-one") ? "1" : "0";
 let skipped = 0;
 
@@ -42,7 +48,14 @@ for await (const line of createInterface({
     continue;
   }
   const signals = urlSignals(url);
-  const warning = shouldWarnSite(scoreSite(signals));
+  const risk = scoreSite(signals);
+  const warning = shouldWarnSite(risk);
+  if (url.protocol === "https:" && row.label === positive) {
+    if (warning) httpsPhishingDiagnostics.warning++;
+    else if (!signals.length) httpsPhishingDiagnostics.noSignals++;
+    else if (signals.length === 1) httpsPhishingDiagnostics.singleSignal++;
+    else httpsPhishingDiagnostics.multipleBelowThreshold++;
+  }
   const model = suggestUrlReview(signals);
   const decisions = { warning, model, combined: warning || model };
   for (const group of [
@@ -74,6 +87,7 @@ console.log(
       all,
       httpsOnly,
       skipped,
+      httpsPhishingDiagnostics,
       metrics: { all: metrics(all), httpsOnly: metrics(httpsOnly) },
       comparisons: Object.fromEntries(
         Object.entries(groups).map(([group, values]) => [

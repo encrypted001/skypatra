@@ -1,4 +1,9 @@
-import { scoreSite, shouldWarnSite, urlSignals } from "../../security/siteRisk";
+import {
+  canonicalHostname,
+  scoreSite,
+  shouldWarnSite,
+  urlSignals,
+} from "../../security/siteRisk";
 import {
   importSigningKey,
   verifyUpdateData,
@@ -33,7 +38,7 @@ export async function navigationNotice(tabId: number, url: string) {
   const address = new URL(url);
   if (!["http:", "https:"].includes(address.protocol)) return;
   const state = await storage();
-  const host = address.hostname.replace(/\.$/u, "");
+  const host = canonicalHostname(address);
   const signals = urlSignals(address);
   if (activeEntries(state).has(host)) signals.push("listed");
   const score = scoreSite(signals, state.trusted.includes(host));
