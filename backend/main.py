@@ -165,14 +165,16 @@ def signed_artifact(filename: str, unavailable: str) -> Response:
         stat = path.stat()
         if stat.st_size > 65536:
             raise ValueError
-        raw = read_artifact(path, stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
+        raw, window = read_artifact(path, stat.st_ino, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
+        if window is not None and not window[0] <= time.time() * 1000 < window[1]:
+            raise ValueError
         return Response(raw, media_type="application/json")
     except (OSError, ValueError, TypeError, RecursionError):
         return JSONResponse({"detail": unavailable}, status_code=404)
 
 
 @lru_cache(maxsize=2)
-def read_artifact(path: Path, inode: int, modified: int, changed: int, size: int) -> bytes:
+def read_artifact(path: Path, inode: int, modified: int, changed: int, size: int) -> tuple[bytes, tuple[int, int] | None]:
     # The file identity and timestamps invalidate cached bytes on replacement.
     with path.open("rb") as source:
         raw = source.read(65537)
@@ -181,8 +183,28 @@ def read_artifact(path: Path, inode: int, modified: int, changed: int, size: int
     pack = json.loads(raw.decode("utf-8"))
     if not isinstance(pack, dict) or set(pack) != {"data", "digest", "signature"}:
         raise ValueError
-    if not isinstance(pack["data"], str) or len(pack["data"].encode()) > 32768:
+    if not isinstance(pack["data"], str):
         raise ValueError
-    if not re.fullmatch(r"[0-9a-f]{64}", pack["digest"]) or not re.fullmatch(r"[0-9a-f]{128}", pack["signature"]):
+    data = pack["data"].encode()
+    if len(data) > 32768 or pack["digest"] != sha256(data).hexdigest():
         raise ValueError
-    return raw
+    if not re.fullmatch(r"[0-9a-f]{128}", pack["signature"]):
+        raise ValueError
+    if path.name != "threats.signed.json":
+        return raw, None
+    document = json.loads(data)
+    if (
+        not isinstance(document, dict)
+        or set(document) != {"version", "updated", "expires", "entries"}
+        or type(document["version"]) is not int
+        or document["version"] != 1
+        or not isinstance(document["entries"], list)
+        or len(document["entries"]) > 500
+    ):
+        raise ValueError
+    updated, expires = document.get("updated"), document.get("expires")
+    if type(updated) is not int or type(expires) is not int or not (
+        0 <= updated < expires <= updated + 7 * 86400000
+    ):
+        raise ValueError
+    return raw, (updated, expires)

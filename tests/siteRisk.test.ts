@@ -31,6 +31,7 @@ test("domain boundaries, spelling and Unicode are evaluated locally", () => {
     urlSignals(new URL("https://example.org/path%2Flogin?secret=fixture")),
   ).toEqual(["encoded"]);
   expect(normalizeHost(" EXAMPLE.ORG. ")).toBe("example.org");
+  expect(normalizeHost("fa\u00df.example\u3002")).toBe("xn--fa-hia.example");
   for (const host of [
     "https://example.org",
     "example.org/path",
@@ -39,6 +40,28 @@ test("domain boundaries, spelling and Unicode are evaluated locally", () => {
     "*.example.org",
   ])
     expect(() => normalizeHost(host)).toThrow();
+});
+
+test("HTTPS warnings use concrete corroboration and keep benign sign-in paths quiet", () => {
+  for (const [address, signals] of [
+    ["https://gogle.co.uk/%6cogin.php", ["typo", "credentialPath"]],
+    ["https://paypal.com@fixture.example/", ["disguised", "brand"]],
+    ["https://github.github.io/sign-in", ["brand", "credentialPath"]],
+    ["https://apple.p\u0430ypal.example/", ["disguised", "homograph"]],
+  ] as const) {
+    const evidence = urlSignals(new URL(address));
+    expect(evidence).toEqual(signals);
+    expect(shouldWarnSite(scoreSite(evidence))).toBe(true);
+    expect(shouldWarnSite(scoreSite(evidence, true))).toBe(false);
+  }
+  for (const address of [
+    "https://accounts.google.co.uk/login",
+    "https://shop.fixture.example/login",
+    "https://gogle.co.uk/catalog?return=/login",
+    "https://gogle.co.uk/logins",
+    "https://gogle.co.uk/invalid%ZZ/log%ZZin",
+  ])
+    expect(shouldWarnSite(scoreSite(urlSignals(new URL(address))))).toBe(false);
 });
 
 test("scores are capped and trusted hosts retain non-hostname evidence", () => {

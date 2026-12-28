@@ -3,7 +3,8 @@ import json
 import httpx
 import pytest
 
-from scripts.prepare_threat_feed import prepare, select
+from scripts import prepare_threat_feed
+from scripts.prepare_threat_feed import normalize, prepare, select
 
 
 HOSTS = {"fixture.example"}
@@ -11,6 +12,22 @@ URLHAUS = b'# comment\n1,date,https://fixture.example/a,online,malware_download\
 PHISHTANK = (b'phish_id,url,phish_detail_url,submission_time,verified,verification_time,online,target\n'
              b'1,https://fixture.example/login,,date,yes,date,yes,brand\n'
              b'2,https://other.example/,,date,yes,date,yes,brand\n')
+
+
+def test_operator_idna_matches_browser_hostname():
+    assert normalize(" FA\u00df.example\u3002 ") == "xn--fa-hia.example"
+    assert normalize("FAss.example") == "fass.example"
+
+
+def test_feed_deadline_never_installs_partial_cache(monkeypatch, tmp_path):
+    monkeypatch.setenv("URLHAUS_AUTH_KEY", "fixture-only")
+    times = iter((0, prepare_threat_feed.FETCH_TIMEOUT))
+    monkeypatch.setattr(prepare_threat_feed, "monotonic", lambda: next(times))
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=URLHAUS))
+    with httpx.Client(transport=transport) as client:
+        with pytest.raises(ValueError, match="download timed out"):
+            prepare("urlhaus", HOSTS, tmp_path, client, 1000)
+    assert json.loads((tmp_path / "urlhaus.json").read_text()) == {"next": 1300}
 
 
 @pytest.mark.parametrize(("source", "body", "category"), [

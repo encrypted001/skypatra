@@ -11,9 +11,11 @@ import tempfile
 import time
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from time import monotonic
 from urllib.parse import urlsplit
 
 import httpx
+import idna
 
 
 SOURCES = {
@@ -22,11 +24,12 @@ SOURCES = {
     "cert-pl": (None, "https://hole.cert.pl/domains/v2/domains.txt", 300),
 }
 MAX_BYTES = 64 * 1024 * 1024
+FETCH_TIMEOUT = 30
 HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]")
 
 
 def normalize(value):
-    host = value.strip().removesuffix(".").encode("idna").decode("ascii").lower()
+    host = idna.encode(value.strip(), uts46=True, std3_rules=True).decode("ascii").removesuffix(".")
     if len(host) > 253 or not HOST.fullmatch(host):
         raise ValueError("Invalid host")
     return host
@@ -121,6 +124,7 @@ def prepare(source, reviewed, directory, client, now):
     cache["next"] = now + interval
     save_cache(path, cache)
     expires = now + interval
+    started = monotonic()
     with client.stream("GET", template.format(key=key), headers=headers, follow_redirects=False) as response:
         if response.status_code in {401, 403}:
             cache["next"] = now + max(interval, 3600)
@@ -142,16 +146,22 @@ def prepare(source, reviewed, directory, client, now):
                 raise ValueError("Unexpected encoding")
             body = bytearray()
             for chunk in response.iter_bytes(chunk_size=65536):
+                if monotonic() - started >= FETCH_TIMEOUT:
+                    raise ValueError("Feed download timed out")
                 if len(body) + len(chunk) > MAX_BYTES:
                     raise ValueError("Feed too large")
                 body.extend(chunk)
             entries = select(source, body, reviewed)
+            if now + monotonic() - started >= min(expires, now + FETCH_TIMEOUT):
+                raise ValueError("Feed expired or exceeded its deadline")
             etag = response.headers.get("ETag", "")
             cache.update(review=fingerprint, entries=entries,
                          etag=etag if len(etag) <= 256 and (not key or key not in etag) else "")
             save_cache(path, cache)
         else:
             raise ValueError("Unexpected provider response")
+    if now + monotonic() - started >= min(expires, now + FETCH_TIMEOUT):
+        raise ValueError("Feed expired or exceeded its deadline")
     category = "malware" if source == "urlhaus" else "phishing"
     if not entries or any(item != {"host": item["host"], "category": category}
                           or item["host"] not in reviewed for item in entries):
@@ -172,7 +182,7 @@ def main():
     try:
         reviewed = {normalize(line) for line in args.reviewed.read_text().splitlines() if line.strip()}
         directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-        with httpx.Client(timeout=20, trust_env=False) as client:
+        with httpx.Client(timeout=httpx.Timeout(8, connect=12), trust_env=False) as client:
             candidate = prepare(args.source, reviewed, directory, client, int(time.time()))
         with (directory / f"candidate-{args.source}-{candidate['updated']}.json").open("x") as output:
             json.dump(candidate, output, separators=(",", ":"))
