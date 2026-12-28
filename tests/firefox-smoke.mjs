@@ -117,7 +117,9 @@ try {
   });
   assert.equal(extension, addon);
 
-  const { context } = await command("browsingContext.create", { type: "tab" });
+  const { contexts } = await command("browsingContext.getTree", { maxDepth: 0 });
+  const context = contexts.find(({ url }) => url === "about:blank")?.context;
+  assert.ok(context, "Firefox did not open its initial about:blank tab");
   const base = `moz-extension://${uuid}`;
   async function navigate(path) {
     return command("browsingContext.navigate", {
