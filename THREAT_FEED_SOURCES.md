@@ -1,5 +1,15 @@
 # Threat feed review
 
+## CERT Polska JSON operator integration
+
+The operator adapter downloads the official v2 JSON list over HTTPS. The JSON feed includes withdrawn records. The adapter normalizes hostnames, selects the newest registration for each reviewed exact host, excludes entries with a removal date, and expires records after six calendar months. A newer registration can restore a host. A fresh snapshot replaces the previous selection, including when all reviewed entries disappear. [CERT Polska API specification](https://hole.cert.pl/schema/certpl_lista_ostrzezen_api_v2.pdf)
+
+The local cache keeps the ETag, verified source timestamp and only the reviewed matches with their expiry times. A conditional response cannot extend the timestamp of cached content. The adapter rejects stale responses, and signed data expires by the earlier of the five-minute source window and the first matched entry's expiry. The public endpoint stops serving an expired envelope.
+
+CERT Polska's published policy permits use of the Warning List, including commercial use, without a warranty. Attribution is optional and may not suggest endorsement. CERT Polska recommends five-minute updates, prompt withdrawal of removed entries, and subdomain coverage for blocking. SkyPatra's reviewed exact-host workflow is advisory while its publication cadence and blocking policy are under review. [Published policy and operator guidance](https://cert.pl/en/warning-list/#data-usage-policy)
+
+The private Windows operator directory is `%LOCALAPPDATA%\SecurityFeedOperator`. Place a reviewed hostname list there before preparing a nonempty snapshot. For the authorized empty verification, use `cert-pl - <operator-directory> --approved --withdraw` as the feed tool arguments. The resulting empty candidate confirms access and freshness without selecting or publishing source rows. Keep the P-256 private key in the operator directory. Only the signed envelope is supplied to Render.
+
 ## Operator adapters reviewed on 28 December 2026
 
 The operator tool prepares an unsigned candidate from a private list of 1–500 reviewed exact hostnames. It stores only matching entries, a review fingerprint, a bounded ETag and cooldown state. It rejects redirects and oversized downloads, honors Retry-After and never sends user browsing history. Run only one writer per private directory. A failed refresh leaves the installed snapshot available until expiry. An empty result requires an explicit signed withdrawal.
