@@ -10,6 +10,7 @@ from scripts.prepare_threat_feed import normalize, prepare, select
 
 
 HOSTS = {"fixture.example"}
+HOSTFILE = b"# URLhaus\n127.0.0.1 fixture.example\n0.0.0.0 FIXTURE.example.\n127.0.0.1 other.example\n"
 URLHAUS = b'# comment\n1,date,https://fixture.example/a,online,malware_download\n2,date,https://fixture.example/b,online,malware_download\n'
 PHISHTANK = (b'phish_id,url,phish_detail_url,submission_time,verified,verification_time,online,target\n'
              b'1,https://fixture.example/login,,date,yes,date,yes,brand\n'
@@ -25,7 +26,7 @@ def test_feed_deadline_never_installs_partial_cache(monkeypatch, tmp_path):
     monkeypatch.setenv("URLHAUS_AUTH_KEY", "fixture-only")
     times = iter((0, prepare_threat_feed.FETCH_TIMEOUT))
     monkeypatch.setattr(prepare_threat_feed, "monotonic", lambda: next(times))
-    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=URLHAUS))
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=HOSTFILE, headers={"Content-Type": "text/plain"}))
     with httpx.Client(transport=transport) as client:
         with pytest.raises(ValueError, match="download timed out"):
             prepare("urlhaus", HOSTS, tmp_path, client, 1000)
@@ -60,7 +61,7 @@ def test_conditional_fetch_and_backoff(tmp_path, monkeypatch):
         assert req.url.host == "urlhaus-api.abuse.ch"
         assert "/fixture-only/" in req.url.path
         if len(calls) == 1:
-            return httpx.Response(200, content=URLHAUS, headers={"ETag": '"sample"'})
+            return httpx.Response(200, content=HOSTFILE, headers={"ETag": '"sample"', "Content-Type": "text/plain"})
         assert req.headers["if-none-match"] == '"sample"'
         if len(calls) == 2:
             return httpx.Response(304)
@@ -80,6 +81,45 @@ def test_conditional_fetch_and_backoff(tmp_path, monkeypatch):
         cache = (tmp_path / "urlhaus.json").read_text()
         assert "fixture-only" not in cache and "https://" not in cache
         assert json.loads(cache)["next"] == 2800
+
+
+@pytest.mark.parametrize("body", [b"<html>error</html>\n", b"127.0.0.1 fixture.example", b"# empty\n",
+                                  b"127.0.0.1 fixture.example\n0.0.0.0 bad/path\n"])
+def test_invalid_hostfile_does_not_install_partial_data(monkeypatch, tmp_path, body):
+    monkeypatch.setenv("URLHAUS_AUTH_KEY", "fixture-only")
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=body, headers={"Content-Type": "text/plain"}))
+    with httpx.Client(transport=transport) as client, pytest.raises(ValueError):
+        prepare("urlhaus", HOSTS, tmp_path, client, 1000)
+    assert json.loads((tmp_path / "urlhaus.json").read_text()) == {"next": 1300}
+
+
+def test_private_hostfile_count_and_no_retention(monkeypatch, tmp_path):
+    monkeypatch.setenv("URLHAUS_AUTH_KEY", "fixture-only")
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=HOSTFILE, headers={"Content-Type": "text/plain"}))
+    with httpx.Client(transport=transport) as client:
+        prepare_threat_feed.verify_urlhaus(tmp_path, client)
+    cache = json.loads((tmp_path / "urlhaus.json").read_text())
+    assert cache["records"] == 3 and cache["bytes"] == len(HOSTFILE)
+    assert cache["entries"] == [] and "fixture.example" not in json.dumps(cache)
+    assert len(list(tmp_path.iterdir())) == 1
+
+
+def test_private_check_retries_transport_once_after_cooldown(monkeypatch, tmp_path):
+    monkeypatch.setenv("URLHAUS_AUTH_KEY", "fixture-only")
+    clock = [1000.0]
+    monkeypatch.setattr(prepare_threat_feed.time, "time", lambda: clock[0])
+    monkeypatch.setattr(prepare_threat_feed.time, "sleep", lambda seconds: clock.__setitem__(0, clock[0] + seconds))
+    calls = []
+
+    def transport(request):
+        calls.append(clock[0])
+        if len(calls) == 1:
+            raise httpx.ReadTimeout("fixture timeout", request=request)
+        return httpx.Response(200, content=HOSTFILE, headers={"Content-Type": "text/plain"})
+
+    with httpx.Client(transport=httpx.MockTransport(transport)) as client:
+        prepare_threat_feed.verify_urlhaus(tmp_path, client)
+    assert calls == [1000.0, 1300.0]
 
 
 def test_missing_key_and_redirect(tmp_path, monkeypatch):
