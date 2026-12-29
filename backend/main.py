@@ -6,16 +6,40 @@ import re
 import time
 from collections import OrderedDict
 from collections.abc import Awaitable, Callable
+from contextlib import asynccontextmanager
 from functools import lru_cache
 from hashlib import sha256
 from pathlib import Path
+from tempfile import gettempdir
 from typing import Literal
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    deadline = os.getenv("SKYPATRA_URLHAUS_CHECK_UNTIL", "")
+    if os.getenv("RENDER") == "true" and re.fullmatch(r"[0-9]{10}", deadline):
+        if 0 < int(deadline) - time.time() <= 300:
+            if __package__:
+                from .urlhaus_check import check
+            else:
+                from urlhaus_check import check
+            try:
+                marker = Path(gettempdir()) / f"skypatra-urlhaus-{deadline}"
+                marker.touch(exist_ok=False)
+                result = await asyncio.wait_for(asyncio.to_thread(check), timeout=35)
+            except FileExistsError:
+                result = "already_checked"
+            except Exception:
+                result = "failed"
+            logging.getLogger("uvicorn.error").info("URLhaus private check: %s", result)
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="Skypatra.ai Metadata",
     docs_url=None,
     redoc_url=None,
