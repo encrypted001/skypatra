@@ -83,25 +83,70 @@ def test_conditional_fetch_and_backoff(tmp_path, monkeypatch):
         assert json.loads(cache)["next"] == 2800
 
 
-@pytest.mark.parametrize("body", [b"<html>error</html>\n", b"127.0.0.1 fixture.example", b"# empty\n",
-                                  b"127.0.0.1 fixture.example\n0.0.0.0 bad/path\n"])
-def test_invalid_hostfile_does_not_install_partial_data(monkeypatch, tmp_path, body):
+@pytest.mark.parametrize(("body", "length_delta", "error"), [
+    (b"<html>error</html>\n", 0, "Invalid URLhaus host record"),
+    (b"127.0.0.1 fixture.example", 12, "Content-Length mismatch"),
+    (b"# empty\n", 0, "zero valid records"),
+    (b"127.0.0.1 fixture.example\n0.0.0.0 bad/path\n", 0, "Invalid URLhaus hostname"),
+    (b"127.0.0.1 fixture.example\n0.0.0.0", 0, "Malformed URLhaus final line"),
+])
+def test_invalid_hostfile_does_not_install_partial_data(monkeypatch, tmp_path, body, length_delta, error):
     monkeypatch.setenv("URLHAUS_AUTH_KEY", "fixture-only")
-    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=body, headers={"Content-Type": "text/plain"}))
-    with httpx.Client(transport=transport) as client, pytest.raises(ValueError):
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=body, headers={
+        "Content-Type": "text/plain", "Content-Length": str(len(body) + length_delta),
+    }))
+    with httpx.Client(transport=transport) as client, pytest.raises(ValueError, match=error) as failure:
         prepare("urlhaus", HOSTS, tmp_path, client, 1000)
+    assert f"downloaded_bytes={len(body)}" in str(failure.value)
+    assert "fixture.example" not in str(failure.value)
     assert json.loads((tmp_path / "urlhaus.json").read_text()) == {"next": 1300}
 
 
 def test_private_hostfile_count_and_no_retention(monkeypatch, tmp_path):
     monkeypatch.setenv("URLHAUS_AUTH_KEY", "fixture-only")
-    transport = httpx.MockTransport(lambda _: httpx.Response(200, content=HOSTFILE, headers={"Content-Type": "text/plain"}))
+    body = HOSTFILE.rstrip(b"\n")
+    cache_path = tmp_path / "urlhaus.json"
+    cache_path.write_text(json.dumps({"format": "hostfile", "etag": '"previous"',
+                                     "review": prepare_threat_feed.hashlib.sha256(b"").hexdigest()}))
+
+    def respond(request):
+        assert "If-None-Match" not in request.headers
+        return httpx.Response(200, content=body, headers={"Content-Type": "text/plain"})
+
+    transport = httpx.MockTransport(respond)
     with httpx.Client(transport=transport) as client:
         prepare_threat_feed.verify_urlhaus(tmp_path, client)
     cache = json.loads((tmp_path / "urlhaus.json").read_text())
-    assert cache["records"] == 3 and cache["bytes"] == len(HOSTFILE)
+    assert cache["records"] == 3 and cache["bytes"] == cache["content_length"] == len(body)
+    assert cache["final_line"] == "valid without newline"
     assert cache["entries"] == [] and "fixture.example" not in json.dumps(cache)
     assert len(list(tmp_path.iterdir())) == 1
+
+
+@pytest.mark.parametrize(("chunked", "interrupted"), [(False, False), (True, False), (True, True)])
+def test_unterminated_line_requires_complete_http_framing(chunked, interrupted):
+    class Body(httpx.SyncByteStream):
+        def __iter__(self):
+            yield b"127.0.0.1 fixture."
+            yield b"example"
+            if interrupted:
+                raise httpx.RemoteProtocolError("sensitive upstream detail")
+
+    headers = {"Content-Type": "text/plain"}
+    if chunked:
+        headers["Transfer-Encoding"] = "chunked"
+    response = httpx.Response(200, stream=Body(), headers=headers)
+    if chunked and not interrupted:
+        entries, records, size, ending, length = prepare_threat_feed.read_hostfile(
+            response, HOSTS, prepare_threat_feed.monotonic()
+        )
+        assert entries == [{"host": "fixture.example", "category": "malware"}]
+        assert (records, size, ending, length) == (1, 25, "valid without newline", None)
+    else:
+        expected = "Incomplete URLhaus HTTP transfer" if interrupted else "without verified HTTP framing"
+        with pytest.raises(ValueError, match=expected) as failure:
+            prepare_threat_feed.read_hostfile(response, HOSTS, prepare_threat_feed.monotonic())
+        assert "sensitive upstream detail" not in str(failure.value)
 
 
 def test_private_check_retries_transport_once_after_cooldown(monkeypatch, tmp_path):

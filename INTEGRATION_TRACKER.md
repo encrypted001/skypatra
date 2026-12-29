@@ -1,5 +1,15 @@
 # SkyPatra AI integration queue
 
+## URLhaus private verification · 29 December 2026
+
+**Live URLhaus hostname parsing: PASS.** The authorized private check parsed 565 records and downloaded 16,771 bytes in 1.85 seconds. All 32 Python tests passed. The response's byte count matched Content-Length, and the parser accepted its valid final record without a trailing newline.
+
+Integration readiness remains **88.64% (39 of 44 checks)**. The outstanding threat intelligence gate covers approved public operation. Public feed distribution remains disabled pending provider redistribution rights and approval of the reviewed entries. Private beta and public release remain **NO-GO**. [Test evidence](INTEGRATION_TEST_RESULTS.md) · [Production readiness](PRODUCTION_READINESS_REPORT.md)
+
+## CERT Polska delivery · 28 December 2026
+
+**86.36% → 88.64% (38 → 39 of 44 checks). Private beta remains NO-GO.** Threat intelligence advances from 50% to 75% for verified hosted signed delivery. Render remains at 75% pending native profile acceptance. The delivery test used an empty withdrawal. Reviewed live matches and ongoing publication remain open. [Evidence](INTEGRATION_TEST_RESULTS.md)
+
 ## HTTPS detection and feed follow-up · 28 December 2026
 
 **84.09% → 86.36% (37 → 38 of 44 checks). Private beta remains NO-GO.** GitHub branch protection closed the additional check.

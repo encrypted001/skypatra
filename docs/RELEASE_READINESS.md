@@ -1,5 +1,11 @@
 # Beta readiness
 
+## Current decision · 29 December 2026
+
+**NO-GO for private beta and public release.** Live URLhaus hostname parsing passed in the private operator. It parsed 565 records and downloaded 16,771 bytes in 1.85 seconds. All 32 Python tests passed. Public feed distribution remains disabled pending provider redistribution rights and review of proposed entries. Detection acceptance, native browser consent and signed-in provider checks remain open. [Production readiness](../PRODUCTION_READINESS_REPORT.md) · [Test evidence](../INTEGRATION_TEST_RESULTS.md)
+
+## Earlier controlled desktop assessment
+
 **CONDITIONAL GO for a controlled, unpacked desktop beta.** Security and privacy controls, offline inspection, automated package checks and core regression tests support testing with the verified browser flows. Live provider and browser-specific release checks still limit the supported scope.
 
 | Factor | Assessment |
