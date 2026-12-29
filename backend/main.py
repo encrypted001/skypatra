@@ -29,7 +29,7 @@ async def lifespan(app: FastAPI):
             try:
                 marker = Path(gettempdir()) / f"skypatra-urlhaus-{deadline}"
                 marker.touch(exist_ok=False)
-                result = await asyncio.wait_for(asyncio.to_thread(check), timeout=35)
+                result = await asyncio.wait_for(asyncio.to_thread(check), timeout=95)
             except FileExistsError:
                 result = "already_checked"
             except Exception:
