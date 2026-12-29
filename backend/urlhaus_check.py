@@ -3,6 +3,7 @@
 import csv
 import http.client
 import io
+import logging
 import os
 import re
 import time
@@ -25,8 +26,8 @@ def check():
     key = os.getenv("URLHAUS_AUTH_KEY", "")
     if not re.fullmatch(r"[a-zA-Z0-9_-]{8,128}", key):
         return "missing_or_invalid"
-    deadline = time.monotonic() + 30
-    connection = http.client.HTTPSConnection("urlhaus-api.abuse.ch", timeout=8)
+    deadline = time.monotonic() + 90
+    connection = http.client.HTTPSConnection("urlhaus-api.abuse.ch", timeout=15)
     try:
         connection.request("GET", f"/v2/files/exports/{key}/recent.csv", headers={
             "User-Agent": "SkyPatra/0.14.0 private verification", "Accept-Encoding": "identity",
@@ -38,10 +39,11 @@ def check():
             return "rate_limited"
         if response.status != 200:
             return f"http_{response.status}"
+        logging.getLogger("uvicorn.error").info("URLhaus private check: HTTP 200 received")
         if response.getheader("Content-Encoding", "identity").lower() != "identity":
             return "invalid_encoding"
         body = bytearray()
-        while chunk := response.read(65536):
+        while chunk := response.read1(65536):
             if time.monotonic() >= deadline:
                 return "timeout"
             if len(body) + len(chunk) > 64 * 1024 * 1024:
