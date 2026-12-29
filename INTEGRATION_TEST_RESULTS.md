@@ -1,5 +1,39 @@
 # SkyPatra AI integration test results
 
+## Hostname feed and public release checklist · 29 December 2026
+
+**Public release remains NO-GO.** The private operator streams URLhaus's hostname-only export. It validates media type, encoding, record shape and completeness, and retains only reviewed exact matches and aggregate cache metadata. It honors the five-minute provider interval and Retry-After. A private check can retry one transient network failure after cooldown. [Official export options](https://urlhaus.abuse.ch/api/#hostfile)
+
+The official RPZ serves DNS policy consumers. The host file fits SkyPatra's exact-host review workflow without importing URL-level or DNS policy data. The private CLI accepts `urlhaus - <operator-directory> --private-check` and uses `URLHAUS_AUTH_KEY` from the operator process environment. It emits aggregate counts only. [Protected CI](https://github.com/encrypted001/skypatra/actions/runs/52532337404)
+
+| Check | Result | Evidence |
+| --- | --- | --- |
+| Streaming URLhaus parser and cooldown | PASS offline | Fixture tests verified counts, hostname normalization, reviewed-host deduplication, timeout retry, HTTP 429 and fail-closed handling of malformed or truncated bodies. |
+| Live URLhaus hostname parsing | PASS | A fresh, authenticated private request parsed 565 records and downloaded 16,771 bytes in 1.85 seconds. Content-Length matched exactly and the final record was valid without a trailing newline. The process exited with code 0 and published zero hosts. |
+| CERT Polska live refresh | PASS for one refresh | The authorized empty-selection refresh validated source timestamp `1798551310` with 199 seconds of freshness remaining. An earlier request timed out. Continuous publication remains open. |
+| Malicious-site detection | PASS offline / FAIL release gate | Controlled page and reputation fixtures passed. The last frozen HTTPS warning rerun caught 3 of 5,705 and 36 of 49,196 phishing URLs, with zero observed false positives. |
+| Chrome, Edge and Brave | PASS offline | All three ran seven tests against the existing build. Native prompts and signed-in provider checks remain open. |
+| Backend regression and rate limit | PASS offline | 32/32 Python tests passed. Coverage includes rate limiting, signed expiry, malformed final lines, missing or interrupted framing, Content-Length mismatches and the private check's fresh request. |
+| Render startup cleanup | PASS | Free service revision `22310da` removed the startup diagnostic. Health, status and rules version returned HTTP 200. Both reputation aliases returned HTTP 200 with zero hosts. |
+| PhishTank | BLOCKED | API access and redistribution permission requested from Cisco Talos. |
+| Public threat-feed distribution | BLOCKED | Distribution remains disabled pending provider redistribution rights, reviewed hosts and publication approval. |
+
+## URLhaus private verification · 29 December 2026
+
+**Retry on Render Free, commit `8964433`.** The backend passed local key validation and received HTTP 200 from the authenticated export at 12:42:34 UTC. The 90-second deadline expired at 12:44:03 UTC before a validated record count was available. HTTP success confirms the response headers only. Live parsing failed to complete. The service was live at 12:44:04 UTC. Both reputation routes returned zero entries and health and metadata returned HTTP 200. The 87 retry log messages contained no credential markers or export paths. The private check is time-limited and public URLhaus distribution remains disabled. [Retry CI](https://github.com/encrypted001/skypatra/actions/runs/52522318144)
+
+Render Free deployed `320dbcd` on SkyPatra only. The private startup check reached the network path after validating `URLHAUS_AUTH_KEY` locally. At 12:36:59 UTC it reported `timeout` after the 30-second request budget. The service completed startup and served health and metadata. This attempt did not establish authentication or live CSV parsing. [Required CI](https://github.com/encrypted001/skypatra/actions/runs/52521307383)
+
+The 30 backend tests passed. Offline fixtures exercised authenticated request construction, invalid key rejection, HTTP 401, 403, 429, redirects, timeouts, CSV filtering and reviewed-host deduplication. A separate startup test verified the time window and repeat guard. The repository credential scan returned zero unreviewed findings. Six public routes and 100 recent service log messages showed no credential markers or export paths. Both reputation routes returned zero entries. Public URLhaus distribution remains disabled. [URLhaus API](https://urlhaus.abuse.ch/api/)
+
+## CERT Polska JSON · 28 December 2026
+
+The operator parsed 129,541 records from the official JSON feed and retained only cache metadata and an empty reviewed selection. The source-derived candidate expired at 10:15:11 UTC. The adapter rejected a later response aged 321 seconds. Fixture tests covered removal, relisting, calendar expiry and conditional cache freshness. [Source policy](THREAT_FEED_SOURCES.md)
+
+Three scheduled retries rejected stale responses. A separate read-only request with cache revalidation at 14:35:34 UTC parsed the 14:35:10 UTC revision with 266 seconds remaining. This diagnostic left the operator cache unchanged. Reliable refresh timing remains open.
+
+Render Free deployed `334ea2c`. Both reputation routes returned HTTP 200 for a separate operator-signed empty withdrawal valid until 29 December 2026 at 14:20:02 UTC. The extension client verified the local signature, rejected tampering and cleared a synthetic match. The withdrawal carries zero domains and expires independently of the feed. Local tests passed 22 Python and 194 JavaScript cases. [Hosted CI](https://github.com/encrypted001/skypatra/actions/runs/52313815725)
+
 ## HTTPS detection and feed follow-up · 28 December 2026
 
 **Private beta remains NO-GO.** In the baseline, PhishDataset had 5,535 HTTPS phishing URLs with zero indicators and 169 with one. PhiUSIIL had 48,361 with zero and 835 with one. Neither had a baseline HTTPS phishing URL with multiple indicators below the score threshold. Lowering the score alone would recover none of the baseline misses. The offline corpora have URL labels only, without page evidence or a loaded reputation snapshot.

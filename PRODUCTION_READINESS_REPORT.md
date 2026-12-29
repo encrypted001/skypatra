@@ -1,5 +1,11 @@
 # Skypatra.ai 0.14.0 production readiness
 
+## URLhaus private verification · 29 December 2026
+
+**Live URLhaus hostname parsing: PASS.** The authenticated operator check parsed 565 records and downloaded 16,771 bytes in 1.85 seconds. The byte count matched Content-Length and all 32 Python tests passed.
+
+**NO-GO for private beta and public release.** Integration readiness is **88.64% (39 of 44 checks)**. Public feed distribution remains disabled pending provider redistribution rights and review of any entries proposed for publication. Detection acceptance, native browser consent and signed-in provider checks remain open. [Test evidence](INTEGRATION_TEST_RESULTS.md) · [Integration tracker](INTEGRATION_TRACKER.md)
+
 ## HTTPS detection and feed follow-up · 28 December 2026
 
 **NO-GO for private beta.** The HTTPS warning policy recalled 0.053% and 0.073% on the two frozen URL datasets. The offline lexical candidate reached 10.85% and 11.21% on the deduplicated independent HTTPS holdouts. The proposed recall requirement is 80%. Native browser consent, signed-in provider checks and an approved hosted reputation feed remain open.

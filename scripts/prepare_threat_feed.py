@@ -80,43 +80,86 @@ def cert_matches(body, reviewed, now):
     return {host: int(end) for host, (_, end) in seen.items() if end > now}
 
 
+class URLhausFormatError(ValueError):
+    """Contains only fixed descriptions and aggregate counts."""
+
+
+def hostfile_record(line):
+    if len(line) > 4096:
+        raise URLhausFormatError("Oversized URLhaus line")
+    line = line.strip()
+    if not line or line.startswith(b"#"):
+        return None
+    fields = line.split()
+    if len(fields) != 2 or fields[0] not in (b"127.0.0.1", b"0.0.0.0"):
+        raise URLhausFormatError("Invalid URLhaus host record")
+    try:
+        return normalize(fields[1].decode("ascii"))
+    except ValueError:
+        raise URLhausFormatError("Invalid URLhaus hostname") from None
+
+
 def read_hostfile(response, reviewed, started):
     """Stream the hosts export and retain only approved exact matches."""
     media = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
     if media not in {"text/plain", "application/octet-stream"}:
-        raise ValueError("Unexpected URLhaus media type")
-    length = response.headers.get("Content-Length")
-    if length is not None and not 0 < int(length) <= MAX_BYTES:
-        raise ValueError("Invalid URLhaus size")
+        raise URLhausFormatError("Unexpected URLhaus media type")
+    if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+        raise URLhausFormatError("Unexpected URLhaus content encoding")
+    header = response.headers.get("Content-Length")
+    chunked = response.headers.get("Transfer-Encoding", "").lower() == "chunked"
+    if header is not None and (
+        response.headers.get("Transfer-Encoding") is not None
+        or not re.fullmatch(r"[0-9]{1,10}", header)
+        or not 0 < int(header) <= MAX_BYTES
+    ):
+        raise URLhausFormatError("Invalid URLhaus Content-Length or conflicting transfer framing")
+    length = int(header) if header is not None else None
     pending = b""
     size = records = 0
     matches = set()
-    for chunk in response.iter_bytes(chunk_size=16384):
-        if monotonic() - started >= FETCH_TIMEOUT:
-            raise ValueError("Feed download timed out")
-        size += len(chunk)
-        if size > MAX_BYTES:
-            raise ValueError("Feed too large")
-        lines = (pending + chunk).split(b"\n")
-        pending = lines.pop()
-        for line in lines:
-            if len(line) > 4096:
-                raise ValueError("Oversized URLhaus line")
-            line = line.strip()
-            if not line or line.startswith(b"#"):
-                continue
-            fields = line.split()
-            if len(fields) != 2 or fields[0] not in (b"127.0.0.1", b"0.0.0.0"):
-                raise ValueError("Invalid URLhaus host record")
-            host = normalize(fields[1].decode("ascii"))
+    def stats():
+        return f"records={records}, downloaded_bytes={size}, content_length={length}, pending_bytes={len(pending)}"
+
+    def record(line):
+        nonlocal records
+        host = hostfile_record(line)
+        if host is not None:
             records += 1
             if host in reviewed:
                 matches.add(host)
-        if len(pending) > 4096:
-            raise ValueError("Oversized URLhaus line")
-    if pending.strip() or not records or (length is not None and int(length) != size):
-        raise ValueError("Incomplete URLhaus host file")
-    return [{"host": host, "category": "malware"} for host in sorted(matches)], records, size
+
+    try:
+        for chunk in response.iter_bytes():
+            if monotonic() - started >= FETCH_TIMEOUT:
+                raise ValueError("Feed download timed out")
+            size += len(chunk)
+            if size > MAX_BYTES:
+                raise URLhausFormatError("URLhaus body exceeds size limit")
+            lines = (pending + chunk).split(b"\n")
+            pending = lines.pop()
+            for line in lines:
+                record(line)
+            if len(pending) > 4096:
+                raise URLhausFormatError("Oversized URLhaus line")
+    except httpx.RemoteProtocolError:
+        raise URLhausFormatError(f"Incomplete URLhaus HTTP transfer ({stats()})") from None
+    except URLhausFormatError as error:
+        raise URLhausFormatError(f"{error} ({stats()})") from None
+    if length is not None and length != size:
+        raise URLhausFormatError(f"URLhaus Content-Length mismatch ({stats()})")
+    final_line = "terminated"
+    if pending.strip():
+        if length is None and not chunked:
+            raise URLhausFormatError(f"Unterminated URLhaus final line without verified HTTP framing ({stats()})")
+        try:
+            record(pending)
+        except URLhausFormatError:
+            raise URLhausFormatError(f"Malformed URLhaus final line ({stats()})") from None
+        final_line = "valid without newline"
+    if not records:
+        raise URLhausFormatError(f"URLhaus host file has zero valid records ({stats()})")
+    return [{"host": host, "category": "malware"} for host in sorted(matches)], records, size, final_line, length
 
 
 def select(source, body, reviewed):
@@ -189,17 +232,17 @@ def validate_cert_freshness(response, now, previous=None):
     return modified + interval
 
 
-def prepare(source, reviewed, directory, client, now):
+def prepare(source, reviewed, directory, client, now, *, fresh=False):
     """Persist the cooldown before each request. Never retry a denied or invalid feed."""
     try:
-        return fetch_once(source, reviewed, directory, client, now)
+        return fetch_once(source, reviewed, directory, client, now, fresh=fresh)
     except (httpx.TimeoutException, httpx.NetworkError):
         if source != "urlhaus":
             raise
         raise ValueError("URLhaus transport failed. Retry after the cooldown.") from None
 
 
-def fetch_once(source, reviewed, directory, client, now):
+def fetch_once(source, reviewed, directory, client, now, *, fresh=False):
     variable, template, interval = SOURCES[source]
     key = os.getenv(variable, "") if variable else ""
     if variable and not re.fullmatch(r"[a-zA-Z0-9_-]{8,128}", key):
@@ -215,7 +258,7 @@ def fetch_once(source, reviewed, directory, client, now):
     headers = {"User-Agent": "SkyPatra-AI/0.14.0 operator-feed", "Accept-Encoding": "identity"}
     if is_cert or source == "urlhaus":
         headers["Cache-Control"] = "no-cache"
-    if cache.get("review") == fingerprint and cache.get("etag") and (
+    if not fresh and cache.get("review") == fingerprint and cache.get("etag") and (
         not is_cert or type(cache.get("cert_modified")) is int
     ) and (source != "urlhaus" or cache.get("format") == "hostfile"):
         headers["If-None-Match"] = cache["etag"]
@@ -244,13 +287,14 @@ def fetch_once(source, reviewed, directory, client, now):
             else:
                 entries = cache["entries"]
         elif response.status_code == 200:
-            if response.headers.get("Content-Encoding", "identity").lower() != "identity":
+            if source != "urlhaus" and response.headers.get("Content-Encoding", "identity").lower() != "identity":
                 raise ValueError("Unexpected encoding")
             if source == "urlhaus":
-                entries, records, size = read_hostfile(response, reviewed, started)
+                entries, records, size, final_line, length = read_hostfile(response, reviewed, started)
                 if reviewed and not entries:
                     raise ValueError("No reviewed matches. Use the separate signed withdrawal procedure.")
-                cache.update(format="hostfile", records=records, bytes=size)
+                cache.update(format="hostfile", records=records, bytes=size,
+                             final_line=final_line, content_length=length)
             else:
                 body = bytearray()
                 for chunk in response.iter_bytes(chunk_size=65536):
@@ -301,7 +345,7 @@ def verify_urlhaus(directory, client):
     for attempt in range(2):
         started = monotonic()
         try:
-            result = prepare("urlhaus", set(), directory, client, int(time.time()))
+            result = prepare("urlhaus", set(), directory, client, int(time.time()), fresh=True)
         except ValueError as error:
             if attempt or str(error) not in {
                 "URLhaus transport failed. Retry after the cooldown.",
@@ -315,7 +359,8 @@ def verify_urlhaus(directory, client):
         if result["entries"] or cache["records"] < 1:
             raise ValueError("Invalid private verification")
         print(f"URLhaus verified: {cache['records']} records, {cache['bytes']} bytes, "
-              f"{monotonic() - started:.2f} seconds, zero published hosts.")
+              f"{monotonic() - started:.2f} seconds, zero published hosts. "
+              f"Content-Length: {cache['content_length']}. Final line: {cache['final_line']}.")
         return
 
 
@@ -353,6 +398,8 @@ def main():
         with (directory / f"candidate-{args.source}-{candidate['updated']}.json").open("x") as output:
             json.dump(candidate, output, separators=(",", ":"))
         print("Unsigned candidate prepared for operator review.")
+    except URLhausFormatError as error:
+        raise SystemExit(str(error)) from None
     except (ValueError, OSError, httpx.HTTPError, csv.Error, KeyError, TypeError):
         # Exceptions from HTTP libraries can contain a credential-bearing URL.
         raise SystemExit("Feed preparation failed. Check rights, credentials, cooldown and format.") from None
