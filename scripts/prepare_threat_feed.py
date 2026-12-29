@@ -21,7 +21,7 @@ import idna
 
 
 SOURCES = {
-    "urlhaus": ("URLHAUS_AUTH_KEY", "https://urlhaus-api.abuse.ch/v2/files/exports/{key}/recent.csv", 300),
+    "urlhaus": ("URLHAUS_AUTH_KEY", "https://urlhaus-api.abuse.ch/v2/files/exports/{key}/hostfile.txt", 300),
     "phishtank": ("PHISHTANK_APP_KEY", "https://data.phishtank.com/data/{key}/online-valid.csv", 3600),
     "cert-pl": (None, "https://hole.cert.pl/domains/v2/domains.json", 300),
 }
@@ -78,6 +78,45 @@ def cert_matches(body, reviewed, now):
         elif rank == previous[0] and deleted is not None:
             seen[host] = (rank, 0)
     return {host: int(end) for host, (_, end) in seen.items() if end > now}
+
+
+def read_hostfile(response, reviewed, started):
+    """Stream the hosts export and retain only approved exact matches."""
+    media = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
+    if media not in {"text/plain", "application/octet-stream"}:
+        raise ValueError("Unexpected URLhaus media type")
+    length = response.headers.get("Content-Length")
+    if length is not None and not 0 < int(length) <= MAX_BYTES:
+        raise ValueError("Invalid URLhaus size")
+    pending = b""
+    size = records = 0
+    matches = set()
+    for chunk in response.iter_bytes(chunk_size=16384):
+        if monotonic() - started >= FETCH_TIMEOUT:
+            raise ValueError("Feed download timed out")
+        size += len(chunk)
+        if size > MAX_BYTES:
+            raise ValueError("Feed too large")
+        lines = (pending + chunk).split(b"\n")
+        pending = lines.pop()
+        for line in lines:
+            if len(line) > 4096:
+                raise ValueError("Oversized URLhaus line")
+            line = line.strip()
+            if not line or line.startswith(b"#"):
+                continue
+            fields = line.split()
+            if len(fields) != 2 or fields[0] not in (b"127.0.0.1", b"0.0.0.0"):
+                raise ValueError("Invalid URLhaus host record")
+            host = normalize(fields[1].decode("ascii"))
+            records += 1
+            if host in reviewed:
+                matches.add(host)
+        if len(pending) > 4096:
+            raise ValueError("Oversized URLhaus line")
+    if pending.strip() or not records or (length is not None and int(length) != size):
+        raise ValueError("Incomplete URLhaus host file")
+    return [{"host": host, "category": "malware"} for host in sorted(matches)], records, size
 
 
 def select(source, body, reviewed):
@@ -151,12 +190,22 @@ def validate_cert_freshness(response, now, previous=None):
 
 
 def prepare(source, reviewed, directory, client, now):
+    """Persist the cooldown before each request. Never retry a denied or invalid feed."""
+    try:
+        return fetch_once(source, reviewed, directory, client, now)
+    except (httpx.TimeoutException, httpx.NetworkError):
+        if source != "urlhaus":
+            raise
+        raise ValueError("URLhaus transport failed. Retry after the cooldown.") from None
+
+
+def fetch_once(source, reviewed, directory, client, now):
     variable, template, interval = SOURCES[source]
     key = os.getenv(variable, "") if variable else ""
     if variable and not re.fullmatch(r"[a-zA-Z0-9_-]{8,128}", key):
         raise ValueError("Missing or invalid operator credential")
     is_cert = source == "cert-pl"
-    if (not reviewed and not is_cert) or len(reviewed) > 500:
+    if (not reviewed and source not in ("cert-pl", "urlhaus")) or len(reviewed) > 500:
         raise ValueError("Review between 1 and 500 exact hosts")
     path = directory / (source + ".json")
     cache = json.loads(path.read_text()) if path.exists() else {}
@@ -164,9 +213,11 @@ def prepare(source, reviewed, directory, client, now):
         raise ValueError("Provider cooldown active")
     fingerprint = hashlib.sha256("\n".join(sorted(reviewed)).encode()).hexdigest()
     headers = {"User-Agent": "SkyPatra-AI/0.14.0 operator-feed", "Accept-Encoding": "identity"}
+    if is_cert or source == "urlhaus":
+        headers["Cache-Control"] = "no-cache"
     if cache.get("review") == fingerprint and cache.get("etag") and (
         not is_cert or type(cache.get("cert_modified")) is int
-    ):
+    ) and (source != "urlhaus" or cache.get("format") == "hostfile"):
         headers["If-None-Match"] = cache["etag"]
     # Persist the attempt before sending the request, including on network failure.
     cache["next"] = now + interval
@@ -195,18 +246,24 @@ def prepare(source, reviewed, directory, client, now):
         elif response.status_code == 200:
             if response.headers.get("Content-Encoding", "identity").lower() != "identity":
                 raise ValueError("Unexpected encoding")
-            body = bytearray()
-            for chunk in response.iter_bytes(chunk_size=65536):
-                if monotonic() - started >= FETCH_TIMEOUT:
-                    raise ValueError("Feed download timed out")
-                if len(body) + len(chunk) > MAX_BYTES:
-                    raise ValueError("Feed too large")
-                body.extend(chunk)
+            if source == "urlhaus":
+                entries, records, size = read_hostfile(response, reviewed, started)
+                if reviewed and not entries:
+                    raise ValueError("No reviewed matches. Use the separate signed withdrawal procedure.")
+                cache.update(format="hostfile", records=records, bytes=size)
+            else:
+                body = bytearray()
+                for chunk in response.iter_bytes(chunk_size=65536):
+                    if monotonic() - started >= FETCH_TIMEOUT:
+                        raise ValueError("Feed download timed out")
+                    if len(body) + len(chunk) > MAX_BYTES:
+                        raise ValueError("Feed too large")
+                    body.extend(chunk)
             if is_cert:
                 if response.headers.get("Content-Type", "").split(";", 1)[0].strip().lower() != "application/json":
                     raise ValueError("Expected CERT Polska JSON media type")
                 matches = cert_matches(body, reviewed, now)
-            else:
+            elif source != "urlhaus":
                 entries = select(source, body, reviewed)
             if now + monotonic() - started >= min(expires, now + FETCH_TIMEOUT):
                 raise ValueError("Feed expired or exceeded its deadline")
@@ -233,10 +290,33 @@ def prepare(source, reviewed, directory, client, now):
         active = {host: end for host, end in matches.items() if end > current}
         expires = min([expires, *active.values()])
         entries = [{"host": host, "category": category} for host in sorted(active)]
-    elif not entries or any(item != {"host": item["host"], "category": category}
+    elif (not entries and (source != "urlhaus" or reviewed)) or any(item != {"host": item["host"], "category": category}
                           or item["host"] not in reviewed for item in entries):
         raise ValueError("Invalid cached result")
     return {"version": 1, "updated": now * 1000, "expires": expires * 1000, "entries": entries}
+
+
+def verify_urlhaus(directory, client):
+    """Private, aggregate-only check. At most two attempts, respecting provider cooldown."""
+    for attempt in range(2):
+        started = monotonic()
+        try:
+            result = prepare("urlhaus", set(), directory, client, int(time.time()))
+        except ValueError as error:
+            if attempt or str(error) not in {
+                "URLhaus transport failed. Retry after the cooldown.",
+                "Feed download timed out",
+            }:
+                raise
+            cache = json.loads((directory / "urlhaus.json").read_text())
+            time.sleep(max(0, cache["next"] - time.time()))
+            continue
+        cache = json.loads((directory / "urlhaus.json").read_text())
+        if result["entries"] or cache["records"] < 1:
+            raise ValueError("Invalid private verification")
+        print(f"URLhaus verified: {cache['records']} records, {cache['bytes']} bytes, "
+              f"{monotonic() - started:.2f} seconds, zero published hosts.")
+        return
 
 
 def main():
@@ -245,14 +325,23 @@ def main():
     parser.add_argument("reviewed", type=Path, help="Private file of reviewed exact hostnames")
     parser.add_argument("directory", type=Path, help="Private operator directory outside the repository")
     parser.add_argument("--approved", action="store_true", help="Confirm access and redistribution rights")
+    parser.add_argument("--private-check", action="store_true", help="Verify authorized URLhaus access without publishing")
     parser.add_argument("--withdraw", action="store_true", help="Require an empty CERT Polska result using '-' instead of a host file")
     args = parser.parse_args()
     directory = args.directory.resolve()
-    if not args.approved or directory.is_relative_to(Path(__file__).resolve().parents[1]):
+    if args.private_check:
+        if args.approved or args.withdraw or args.source != "urlhaus" or args.reviewed != Path("-"):
+            parser.error("Use urlhaus - <private-directory> --private-check")
+    if (not args.approved and not args.private_check) or directory.is_relative_to(Path(__file__).resolve().parents[1]):
         parser.error("Approval and an external operator directory are required")
     if args.withdraw != (args.source == "cert-pl" and args.reviewed == Path("-")):
         parser.error("Use --withdraw with cert-pl and '-' instead of a host file")
     try:
+        if args.private_check:
+            directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+            with httpx.Client(timeout=httpx.Timeout(12, connect=10), trust_env=False) as client:
+                verify_urlhaus(directory, client)
+            return
         reviewed = set() if args.withdraw else {
             normalize(line) for line in args.reviewed.read_text(encoding="utf-8-sig").splitlines() if line.strip()
         }
